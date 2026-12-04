@@ -1,0 +1,18 @@
+[Unit]
+Description=OmaSlate Companion Board Bridge (Omarchy / Hyprland)
+After=graphical-session.target network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory="__OMASLATE_DIR__"
+Environment=OMASLATE_HOST=127.0.0.1
+Environment=OMASLATE_PORT=__OMASLATE_PORT__
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/share/omarchy/bin:%h/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin
+ExecStart="__BUN_BIN__" run "__OMASLATE_DIR__/src/bridge/index.ts"
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.scratch/
+.env
+.env.*
+config.yaml
+snippets.yaml
+*.log
+.DS_Store

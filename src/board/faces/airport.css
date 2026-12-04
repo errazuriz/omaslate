@@ -1,0 +1,1818 @@
+/*
+ * OmaSlate Face: "airport" (Default)
+ * Classic Solari split-flap departures board aesthetic:
+ * matte charcoal chassis, recessed hinged flap cells, condensed uppercase
+ * aviation typography, warm amber indicators, and tactile physical keycaps.
+ */
+
+[data-face="airport"] {
+  --bg: #0c0d10;
+  --surface: #131519;
+  --fg: #f3f0e6;
+  --muted: #8b909e;
+  --accent: #f5b935;
+  --accent-bright: #ffbe2e;
+  --border: #262932;
+  --border-strong: #353945;
+  --flap-bg-top: #20232a;
+  --flap-bg-mid: #181a1f;
+  --flap-bg-bot: #13151a;
+  --flap-seam: rgba(0, 0, 0, 0.78);
+  --keycap-bg: #1b1e24;
+  --keycap-edge: #07080a;
+  --radius: 6px;
+}
+
+html[data-face="airport"],
+html[data-face="airport"] body {
+  background: #0c0d10;
+  color: #f3f0e6;
+}
+
+[data-face="airport"].board-shell {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 185, 53, 0.035), transparent 52%),
+    #0c0d10;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Anodized Top Departure Strip */
+[data-face="airport"] .top-bar {
+  background: linear-gradient(180deg, #16181e 0%, #101216 100%);
+  border-bottom: 1px solid #262932;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+[data-face="airport"] .brand-icon {
+  border-radius: 5px;
+  border: 1px solid #2d313c;
+}
+
+[data-face="airport"] .top-bar-divider {
+  background: #282c36;
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Quiet Precision Status LED & Recessed Alert Lamps */
+[data-face="airport"] .status-led-connected {
+  background: var(--success);
+  box-shadow:
+    0 0 7px rgba(34, 197, 94, 0.78),
+    0 0 0 2px #0f1115,
+    0 0 0 3px #282c36;
+}
+
+[data-face="airport"] .status-pill {
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+[data-face="airport"] .status-pill-connecting,
+[data-face="airport"] .status-pill-reconnecting {
+  background: rgba(245, 185, 53, 0.16);
+  border-color: rgba(245, 185, 53, 0.65);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .status-pill-connecting .status-dot,
+[data-face="airport"] .status-pill-reconnecting .status-dot {
+  box-shadow: 0 0 7px rgba(245, 185, 53, 0.75);
+}
+
+[data-face="airport"] .status-pill-disconnected {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fecaca;
+}
+
+[data-face="airport"] .status-pill-disconnected .status-dot {
+  box-shadow: 0 0 7px rgba(239, 68, 68, 0.75);
+}
+
+[data-face="airport"] .status-pill-locked {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.72);
+  color: #fecaca;
+}
+
+/* Live Latency Diagnostics Popover — Solari Instrumentation Chassis */
+[data-face="airport"] .latency-popover {
+  border-radius: 6px;
+  border: 1px solid #303542;
+  background: linear-gradient(180deg, #16181f 0%, #101216 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 36px rgba(0, 0, 0, 0.72);
+}
+
+[data-face="airport"] .latency-popover-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .latency-conn-badge {
+  border-radius: 3px;
+  background: #0d0f13;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+}
+
+[data-face="airport"] .latency-conn-connected .latency-conn-dot {
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+}
+
+[data-face="airport"] .latency-ping-btn {
+  border-radius: 4px;
+  border: 1px solid rgba(245, 185, 53, 0.55);
+  background: linear-gradient(180deg, #2b2416 0%, #1d180f 100%);
+  color: var(--accent-bright);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .latency-ping-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .latency-ping-row,
+[data-face="airport"] .latency-metrics-grid,
+[data-face="airport"] .latency-recent-row {
+  border-radius: 4px;
+  border-color: #252933;
+  background: #0d0f13;
+}
+
+[data-face="airport"] .latency-ping-label,
+[data-face="airport"] .latency-grid-head,
+[data-face="airport"] .latency-recent-head {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  color: #8b909e;
+}
+
+[data-face="airport"] .latency-ping-label,
+[data-face="airport"] .latency-recent-title {
+  font-size: 0.8rem;
+}
+
+[data-face="airport"] .latency-ping-value {
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .latency-grid-head {
+  background: #14171d;
+  border-bottom-color: #252933;
+  font-size: 0.74rem;
+}
+
+[data-face="airport"] .latency-grid-row {
+  border-bottom-color: #1c2029;
+}
+
+[data-face="airport"] .latency-recent-empty {
+  border-radius: 4px;
+  border-color: #282c36;
+  background: #0d0f13;
+}
+
+/* Tactile Physical Keycaps (Workspaces, Face Switcher, Tabs, Macropad) */
+[data-face="airport"] .ws-pill,
+[data-face="airport"] .bottom-tab,
+[data-face="airport"] [data-keycap] {
+  border-radius: 5px;
+  border: 1px solid #303440;
+  background: linear-gradient(180deg, #21242c 0%, #171920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--keycap-edge),
+    0 3px 6px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    border-color 120ms ease,
+    background 120ms ease,
+    color 120ms ease;
+}
+
+[data-face="airport"] .ws-pill {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-face="airport"] .ws-pill:active,
+[data-face="airport"] .bottom-tab:active,
+[data-face="airport"] [data-keycap]:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .ws-pill-active {
+  background: linear-gradient(180deg, #ffca47 0%, #e4a624 100%);
+  border-color: #ffd366;
+  color: #0c0d10;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 #7a5407,
+    0 0 12px rgba(245, 185, 53, 0.28);
+}
+
+/* Compact Single-Button Face Toggle (Tactile Mechanical Keycap) */
+[data-face="airport"] .face-switcher-btn {
+  border-radius: 5px;
+  border: 1px solid #303440;
+  background: linear-gradient(180deg, #21242c 0%, #171920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--keycap-edge);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c8ccd6;
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+[data-face="airport"] .face-switcher-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .face-switcher-btn[data-overridden="true"] {
+  border-color: rgba(245, 185, 53, 0.45);
+}
+
+[data-face="airport"] .face-switcher-btn[data-overridden="true"] .face-switcher-icon {
+  color: var(--accent-bright);
+}
+
+/* Departure Board Panel Housing */
+[data-face="airport"] .widget-card {
+  background: linear-gradient(180deg, #15171c 0%, #111317 100%);
+  border: 1px solid #272b34;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-face="airport"] .widget-card-header {
+  background: #0e1014;
+  border-bottom: 1px solid #242830;
+  padding: 9px 14px;
+}
+
+[data-face="airport"] .widget-card-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+[data-face="airport"] .widget-placeholder {
+  border-radius: 5px;
+  border-color: #2b303c;
+  background: #101216;
+}
+
+[data-face="airport"] .widget-placeholder-id {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+/* Unified 4-Layer Mechanical Solari Split-Flap Engine (GPU rotateX + opacity ONLY) */
+[data-face="airport"] .flap-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid var(--flap-border, #2b2f3a);
+  background: var(
+    --flap-top-bg,
+    linear-gradient(180deg, #252932 0%, #1d2027 86%, #161920 100%)
+  );
+  color: var(--flap-fg, #f3f0e6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 2px 5px rgba(0, 0, 0, 0.55);
+  -webkit-perspective: 260px;
+  perspective: 260px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: border-color 140ms ease;
+}
+
+/* Visually hide plain text in airport face while keeping it accessible to screen readers */
+[data-face="airport"] .flap-card > .flap-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Auto-sizing Solari cards reserve natural label width via invisible spacer */
+[data-face="airport"] .clock-date.flap-card > .flap-value,
+[data-face="airport"] .t3-count-pill.flap-card > .flap-value {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 0 8px;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Brushed-metal hinge notches on left & right center edges */
+[data-face="airport"] .flap-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--flap-pin-h, 4px);
+  transform: translateY(-50%);
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #565d71 0%, #2a2f3b 55%, #111318 100%) left center / var(--flap-pin-w, 2px) var(--flap-pin-h, 4px) no-repeat,
+    linear-gradient(180deg, #565d71 0%, #2a2f3b 55%, #111318 100%) right center / var(--flap-pin-w, 2px) var(--flap-pin-h, 4px) no-repeat;
+}
+
+/* Crisp horizontal center split-flap groove */
+[data-face="airport"] .flap-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--flap-groove-h, 1.25px);
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(5, 6, 8, 0.92);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+}
+
+[data-face="airport"] .flap-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  padding: 0;
+  border: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-face="airport"] .flap-glyph {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 4px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--flap-fg, #f3f0e6);
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.65);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Layer 1 & 3: Top halves (overhead lit face) */
+[data-face="airport"] .flap-top-next,
+[data-face="airport"] .flap-leaf-top {
+  top: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(
+    --flap-top-bg,
+    linear-gradient(180deg, #252932 0%, #1d2027 86%, #161920 100%)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+[data-face="airport"] .flap-top-next .flap-glyph,
+[data-face="airport"] .flap-leaf-top .flap-glyph {
+  top: 0;
+}
+
+[data-face="airport"] .flap-top-next {
+  z-index: 1;
+}
+
+/* Layer 2 & 4: Bottom halves (recessed lower face) */
+[data-face="airport"] .flap-bottom-prev,
+[data-face="airport"] .flap-leaf-bottom {
+  top: 50%;
+  border-radius: 0 0 3px 3px;
+  background: var(
+    --flap-bot-bg,
+    linear-gradient(180deg, #13151b 0%, #171a21 30%, #1c1f27 100%)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+[data-face="airport"] .flap-bottom-prev .flap-glyph,
+[data-face="airport"] .flap-leaf-bottom .flap-glyph {
+  top: -100%;
+}
+
+[data-face="airport"] .flap-bottom-prev {
+  z-index: 1;
+}
+
+/* Dynamic shadow overlay (animates GPU-composited opacity only) */
+[data-face="airport"] .flap-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000000;
+  opacity: 0;
+}
+
+/* Layer 3: Falling top leaf (0deg -> -90deg, 145ms) */
+[data-face="airport"] .flap-leaf-top {
+  z-index: 3;
+  transform-origin: center bottom;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  animation: airport-flap-top
+    calc(145ms * var(--flap-speed, 1))
+    cubic-bezier(0.55, 0.06, 0.88, 0.32)
+    calc(var(--flap-delay, 0ms) * var(--flap-speed, 1))
+    both;
+}
+
+[data-face="airport"] .flap-leaf-top .flap-shade {
+  animation: airport-flap-shade-top
+    calc(145ms * var(--flap-speed, 1))
+    cubic-bezier(0.55, 0.06, 0.88, 0.32)
+    calc(var(--flap-delay, 0ms) * var(--flap-speed, 1))
+    both;
+}
+
+/* Layer 4: Landing bottom leaf (90deg -> 0deg + 4deg mechanical rebound, 175ms @ +140ms) */
+[data-face="airport"] .flap-leaf-bottom {
+  z-index: 4;
+  transform-origin: center top;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  animation: airport-flap-bottom
+    calc(175ms * var(--flap-speed, 1))
+    calc(var(--flap-bottom-delay, 140ms) * var(--flap-speed, 1))
+    both;
+}
+
+[data-face="airport"] .flap-leaf-bottom .flap-shade {
+  animation: airport-flap-shade-bottom
+    calc(175ms * var(--flap-speed, 1))
+    cubic-bezier(0.18, 0.88, 0.32, 1)
+    calc(var(--flap-bottom-delay, 140ms) * var(--flap-speed, 1))
+    both;
+}
+
+@keyframes airport-flap-top {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes airport-flap-bottom {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.24, 0.86, 0.38, 1);
+  }
+  1% {
+    opacity: 1;
+  }
+  78% {
+    transform: rotateX(0deg);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  89% {
+    transform: rotateX(4deg);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes airport-flap-shade-top {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes airport-flap-shade-bottom {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Color-Coded Per-Half Solari Backings (old & new tones coexist mid-flip) */
+[data-face="airport"] .flap-tone-amber-dark,
+[data-face="airport"] .media-status-playing {
+  --flap-top-bg: linear-gradient(180deg, #282419 0%, #1f1c14 86%, #17150f 100%);
+  --flap-bot-bg: linear-gradient(180deg, #13110c 0%, #191610 30%, #201c14 100%);
+  --flap-fg: #ffbe2e;
+  --flap-border: rgba(245, 185, 53, 0.62);
+}
+
+[data-face="airport"] .t3-badge-working,
+[data-face="airport"] .t3-badge-starting,
+[data-face="airport"] .t3-count-live {
+  --flap-top-bg: linear-gradient(180deg, #133650 0%, #0d283c 86%, #091d2c 100%);
+  --flap-bot-bg: linear-gradient(180deg, #071724 0%, #0b2132 30%, #102c42 100%);
+  --flap-fg: #bae6fd;
+  --flap-border: rgba(56, 189, 248, 0.65);
+}
+
+[data-face="airport"] .t3-badge-perm,
+[data-face="airport"] .t3-count-urgent,
+[data-face="airport"] .sw-phase-badge-loading {
+  --flap-top-bg: linear-gradient(180deg, #4b340c 0%, #372609 86%, #281b06 100%);
+  --flap-bot-bg: linear-gradient(180deg, #211605 0%, #2d1f07 30%, #3a280a 100%);
+  --flap-fg: #fde68a;
+  --flap-border: rgba(251, 191, 36, 0.78);
+}
+
+[data-face="airport"] .t3-badge-input {
+  --flap-top-bg: linear-gradient(180deg, #2e2860 0%, #221d48 86%, #191536 100%);
+  --flap-bot-bg: linear-gradient(180deg, #14112b 0%, #1c173c 30%, #241e4d 100%);
+  --flap-fg: #c7d2fe;
+  --flap-border: rgba(129, 140, 248, 0.75);
+}
+
+[data-face="airport"] .t3-badge-done,
+[data-face="airport"] .t3-count-done,
+[data-face="airport"] .sw-phase-badge-ready {
+  --flap-top-bg: linear-gradient(180deg, #11402f 0%, #0d3023 86%, #09241a 100%);
+  --flap-bot-bg: linear-gradient(180deg, #071c14 0%, #0b281d 30%, #0f3526 100%);
+  --flap-fg: #a7f3d0;
+  --flap-border: rgba(52, 211, 153, 0.68);
+}
+
+[data-face="airport"] .t3-badge-failed,
+[data-face="airport"] .t3-count-failed,
+[data-face="airport"] .t3-count-danger,
+[data-face="airport"] .sw-phase-badge-recording {
+  --flap-top-bg: linear-gradient(180deg, #52191e 0%, #3d1216 86%, #2d0d10 100%);
+  --flap-bot-bg: linear-gradient(180deg, #240a0d 0%, #320f12 30%, #411317 100%);
+  --flap-fg: #fecaca;
+  --flap-border: rgba(248, 113, 113, 0.78);
+}
+
+[data-face="airport"] .t3-badge-limited {
+  --flap-top-bg: linear-gradient(180deg, #4f290e 0%, #3a1d0a 86%, #2b1507 100%);
+  --flap-bot-bg: linear-gradient(180deg, #211005 0%, #2f1707 30%, #3d1e0a 100%);
+  --flap-fg: #fed7aa;
+  --flap-border: rgba(251, 146, 60, 0.72);
+}
+
+[data-face="airport"] .sw-phase-badge-working {
+  --flap-top-bg: linear-gradient(180deg, #0e4152 0%, #0a313e 86%, #07242e 100%);
+  --flap-bot-bg: linear-gradient(180deg, #061d25 0%, #092934 30%, #0c3645 100%);
+  --flap-fg: #a5f3fc;
+  --flap-border: rgba(34, 211, 238, 0.72);
+}
+
+[data-face="airport"] .t3-badge-waiting,
+[data-face="airport"] .t3-count-muted,
+[data-face="airport"] .media-status-paused {
+  --flap-top-bg: linear-gradient(180deg, #292e39 0%, #20242d 86%, #181b23 100%);
+  --flap-bot-bg: linear-gradient(180deg, #13161c 0%, #191d25 30%, #20252f 100%);
+  --flap-fg: #cbd5e1;
+  --flap-border: rgba(148, 163, 184, 0.48);
+}
+
+[data-face="airport"] .media-status-idle,
+[data-face="airport"] .media-volume-readout-muted,
+[data-face="airport"] .sw-phase-badge-offline {
+  --flap-top-bg: linear-gradient(180deg, #1f222a 0%, #171a20 86%, #12141a 100%);
+  --flap-bot-bg: linear-gradient(180deg, #0f1116 0%, #14171d 30%, #1a1d24 100%);
+  --flap-fg: #8b909e;
+  --flap-border: #2a2e38;
+}
+
+/* Solari Split-Flap Clock Cells (4-Layer Mechanical Flip) */
+[data-face="airport"] .clock-time {
+  gap: 4px;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.55rem, 2.75vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+[data-face="airport"] .clock-digit.flap-card {
+  width: 0.8em;
+  height: 1.32em;
+  --flap-pin-w: 2.5px;
+  --flap-pin-h: 5px;
+  --flap-groove-h: 1.5px;
+}
+
+[data-face="airport"] .clock-digit .flap-glyph {
+  padding: 0;
+}
+
+/* Subtle mechanical flap tick for telemetry metrics (GPU-composited only) */
+@keyframes airport-flap-tick {
+  0% {
+    transform: rotateX(-52deg) scaleY(0.96);
+    opacity: 0.78;
+  }
+  55% {
+    transform: rotateX(10deg) scaleY(1);
+    opacity: 0.96;
+  }
+  100% {
+    transform: rotateX(0deg) scaleY(1);
+    opacity: 1;
+  }
+}
+
+[data-face="airport"] .clock-sep {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0 1px;
+  text-shadow: 0 0 10px rgba(245, 185, 53, 0.25);
+}
+
+[data-face="airport"] .clock-date.flap-card {
+  min-width: 102px;
+  height: 26px;
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  --flap-pin-w: 2px;
+  --flap-pin-h: 4px;
+  --flap-groove-h: 1.25px;
+}
+
+/* Telemetry Mechanical Readouts & Segmented Gauges */
+[data-face="airport"] .telemetry-grid {
+  gap: 8px;
+}
+
+[data-face="airport"] .telemetry-row {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #0e1014;
+  border: 1px solid #222630;
+  gap: 4px;
+}
+
+[data-face="airport"] .telemetry-meta {
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
+[data-face="airport"] .telemetry-label {
+  font-size: 0.88rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9ba0ae;
+}
+
+[data-face="airport"] .telemetry-metric {
+  position: relative;
+  min-width: 44px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1f222a 0%, #17191f 49%, #121419 51%, #171920 100%);
+  border: 1px solid #2b2f3a;
+  color: #f3f0e6;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+[data-face="airport"] .telemetry-metric::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+[data-face="airport"] .telemetry-metric-flip {
+  animation: airport-flap-tick 190ms cubic-bezier(0.22, 0.85, 0.35, 1);
+}
+
+[data-face="airport"] .telemetry-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #828897;
+}
+
+[data-face="airport"] .telemetry-bar {
+  height: 7px;
+  border-radius: 3px;
+  background: #17191f;
+  border: 1px solid #252933;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+[data-face="airport"] .telemetry-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 9px,
+    rgba(12, 13, 16, 0.7) 9px,
+    rgba(12, 13, 16, 0.7) 11px
+  );
+  pointer-events: none;
+}
+
+[data-face="airport"] .telemetry-bar-fill {
+  border-radius: 2px;
+}
+
+[data-face="airport"] .telemetry-bar-cpu {
+  background: linear-gradient(90deg, #d99b1e 0%, #ffbe2e 100%);
+}
+
+[data-face="airport"] .telemetry-bar-mem {
+  background: linear-gradient(90deg, #b8b29e 0%, #f3f0e6 100%);
+}
+
+/* Media & Audio Widget — Departure Bay & Caution Lamp Aesthetics */
+[data-face="airport"] .media-now-playing {
+  border-radius: 5px;
+  background: #0e1014;
+  border: 1px solid #242832;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+[data-face="airport"] .media-ambient-backdrop {
+  display: none;
+}
+
+[data-face="airport"] .media-cover-wrap {
+  border-radius: 5px;
+  border-color: #2b2f3a;
+  background: #0a0b0e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+[data-face="airport"] .media-cover-play-badge {
+  background: rgba(12, 13, 16, 0.78);
+  border-color: rgba(245, 185, 53, 0.55);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .media-cover-placeholder {
+  background: radial-gradient(circle at 50% 42%, #1d2028 0%, #0d0f13 100%);
+  color: #6f7585;
+}
+
+[data-face="airport"] .media-status-badge.flap-card {
+  width: 78px;
+  height: 20px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  --flap-pin-w: 1.75px;
+  --flap-pin-h: 3.5px;
+  --flap-groove-h: 1px;
+}
+
+[data-face="airport"] .media-player-pill {
+  height: 20px;
+  border-radius: 3px;
+  border-color: rgba(245, 185, 53, 0.48);
+  background: linear-gradient(180deg, #21242c 0%, #15181e 100%);
+  color: #f3f0e6;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .media-player-pill-icon {
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .media-status-playing .media-status-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 7px rgba(255, 190, 46, 0.85);
+}
+
+[data-face="airport"] .media-status-paused .media-status-dot {
+  background: #94a3b8;
+}
+
+[data-face="airport"] .media-status-idle .media-status-dot {
+  background: #64748b;
+}
+
+[data-face="airport"] .media-track-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #f3f0e6;
+}
+
+[data-face="airport"] .media-track-title-idle {
+  color: #7d8291;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[data-face="airport"] .media-track-artist {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: #9ba0ae;
+}
+
+[data-face="airport"] .media-btn-primary {
+  border-color: rgba(245, 185, 53, 0.45);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .media-btn-playing {
+  background: linear-gradient(180deg, #ffca47 0%, #e4a624 100%);
+  border-color: #ffd366;
+  color: #0c0d10;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 #7a5407,
+    0 0 10px rgba(245, 185, 53, 0.25);
+}
+
+[data-face="airport"] .media-btn-seeking {
+  border-color: var(--accent-bright);
+  background: linear-gradient(180deg, #2d2515 0%, #1d170c 100%);
+  color: var(--accent-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 var(--keycap-edge),
+    0 0 8px rgba(245, 185, 53, 0.25);
+}
+
+[data-face="airport"] .media-progress-track {
+  border-radius: 2px;
+  background: #1a1d25;
+}
+
+[data-face="airport"] .media-progress-fill-playing {
+  background: var(--accent-bright);
+}
+
+[data-face="airport"] .media-progress-time {
+  color: #8b909e;
+}
+
+[data-face="airport"] .media-mute-active {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.28) 0%, rgba(185, 28, 28, 0.22) 100%);
+  border-color: rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+}
+
+[data-face="airport"] .media-slider {
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid #262a34;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75);
+  background: linear-gradient(
+    90deg,
+    #d99b1e 0%,
+    #ffbe2e var(--volume-pct, 0%),
+    #15171d var(--volume-pct, 0%),
+    #15171d 100%
+  );
+}
+
+[data-face="airport"] .media-slider::-webkit-slider-thumb {
+  width: 22px;
+  height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffca47 0%, #e0a01c 100%);
+  border: 1px solid #ffe08a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+[data-face="airport"] .media-slider::-moz-range-thumb {
+  width: 22px;
+  height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffca47 0%, #e0a01c 100%);
+  border: 1px solid #ffe08a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+[data-face="airport"] .media-volume-readout.flap-card {
+  width: 50px;
+  min-width: 50px;
+  height: 28px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  --flap-pin-w: 2px;
+  --flap-pin-h: 4px;
+  --flap-groove-h: 1.25px;
+}
+
+[data-face="airport"] .media-volume-readout-muted .flap-glyph,
+[data-face="airport"] .media-volume-readout-muted > .flap-value {
+  text-decoration: line-through;
+}
+
+[data-face="airport"] .media-mic-btn {
+  border-radius: 5px;
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+}
+
+[data-face="airport"] .media-mic-label {
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+}
+
+[data-face="airport"] .media-mic-device {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  color: inherit;
+  opacity: 0.92;
+}
+
+[data-face="airport"] .media-mic-muted .media-mic-device {
+  color: #c8ccd6;
+  opacity: 0.92;
+}
+
+[data-face="airport"] .media-mic-hint {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+[data-face="airport"] .media-mic-live {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border: 1px solid #fca5a5;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 #5c0d0d,
+    0 0 18px rgba(239, 68, 68, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+[data-face="airport"] .media-mic-live:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #5c0d0d,
+    0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+[data-face="airport"] .media-mic-muted,
+[data-face="airport"] .media-mic-unavailable {
+  background: linear-gradient(180deg, #1d2028 0%, #15171d 100%);
+  border: 1px solid #2d323e;
+  color: #9ba0ae;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .media-mic-muted:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--keycap-edge);
+}
+
+/* T3 Code Live — Solari Departure Rows & Hinged Phase Flaps */
+[data-face="airport"] .t3-card-header {
+  padding: 4px 14px;
+  min-height: 39px;
+}
+
+[data-face="airport"] .t3-count-pill.flap-card {
+  min-width: 66px;
+  height: 22px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  --flap-pin-w: 1.75px;
+  --flap-pin-h: 3.5px;
+  --flap-groove-h: 1px;
+}
+
+[data-face="airport"] .t3-count-pill.t3-count-urgent.flap-card,
+[data-face="airport"] .t3-count-pill.t3-count-failed.flap-card {
+  min-width: 82px;
+}
+
+[data-face="airport"] .t3-count-pill.t3-count-muted.flap-card {
+  min-width: 78px;
+}
+
+[data-face="airport"] .t3-count-pill.t3-count-live.flap-card {
+  min-width: 64px;
+}
+
+[data-face="airport"] .t3-count-pill.t3-count-done.flap-card {
+  min-width: 66px;
+}
+
+[data-face="airport"] .t3-chime-btn {
+  border-radius: 4px;
+  border: 1px solid #303440;
+  background: linear-gradient(180deg, #21242c 0%, #171920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 var(--keycap-edge);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.11em;
+}
+
+[data-face="airport"] .t3-chime-btn-on {
+  border-color: #ffd366;
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.24) 0%, rgba(245, 185, 53, 0.12) 100%);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .t3-row {
+  border-radius: 5px;
+  background: linear-gradient(180deg, #16181e 0%, #101216 100%);
+  border-color: #252933;
+  border-left-color: var(--t3-phase-color, #353945);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+[data-face="airport"] .t3-row-urgent {
+  border-color: color-mix(in srgb, var(--t3-phase-color) 70%, #252933);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--t3-phase-color) 18%, #15171c) 0%,
+    #14161c 48%,
+    #101216 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 14px -2px var(--t3-phase-glow, transparent),
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+[data-face="airport"] .t3-row-lead {
+  width: 82px;
+}
+
+[data-face="airport"] .t3-badge.flap-card {
+  width: 82px;
+  height: 24px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  --flap-pin-w: 2px;
+  --flap-pin-h: 4px;
+  --flap-groove-h: 1.25px;
+}
+
+[data-face="airport"] .t3-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+[data-face="airport"] .t3-summary {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+[data-face="airport"] .t3-project-pill,
+[data-face="airport"] .t3-meta-tag {
+  border-radius: 3px;
+}
+
+[data-face="airport"] .t3-action-btn {
+  border-radius: 5px;
+  border-color: #303440;
+  background: linear-gradient(180deg, #21242c 0%, #171920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--keycap-edge);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+[data-face="airport"] .t3-resume-btn {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.28) 0%, rgba(14, 165, 233, 0.15) 100%);
+  color: #e0f2fe;
+}
+
+[data-face="airport"] .t3-empty {
+  border-radius: 5px;
+  border-color: #2b303c;
+  background: #101216;
+}
+
+
+/* Bottom Phone Tabs (Tactile Bar) */
+[data-face="airport"] .bottom-tabs {
+  background: #101216;
+  border-top: 1px solid #272b34;
+}
+
+[data-face="airport"] .bottom-tab {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b909e;
+}
+
+[data-face="airport"] .bottom-tab-active {
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.22) 0%, rgba(245, 185, 53, 0.12) 100%);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+/* Toast & Error Banner */
+[data-face="airport"] .toast {
+  border-radius: 5px;
+  background: #14161b;
+  border: 1px solid #303440;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+/* Numpad Mechanical Keycaps & On-Touch Drawer */
+[data-face="airport"] .numpad-toggle-btn,
+[data-face="airport"] .snippets-toggle-btn,
+[data-face="airport"] .sw-toggle-btn {
+  border-radius: 5px;
+  border-color: #303440;
+  background: linear-gradient(180deg, #21242c 0%, #171920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 var(--keycap-edge);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  color: #e4e7ee;
+}
+
+[data-face="airport"] .numpad-toggle-btn-active,
+[data-face="airport"] .snippets-toggle-btn-active,
+[data-face="airport"] .sw-toggle-btn-active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.28) 0%, rgba(245, 185, 53, 0.14) 100%);
+  color: var(--accent-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 163, 0.2),
+    0 0 12px rgba(245, 185, 53, 0.22);
+}
+
+[data-face="airport"] .numpad-drawer,
+[data-face="airport"] .snippets-drawer,
+[data-face="airport"] .sw-drawer {
+  background: linear-gradient(180deg, #171a21 0%, #111318 100%);
+  border-color: #2f3442;
+  border-radius: 8px;
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-face="airport"] .numpad-drawer-fullscreen,
+[data-face="airport"] .snippets-drawer-fullscreen,
+[data-face="airport"] .sw-drawer-fullscreen {
+  border-radius: 0;
+}
+
+[data-face="airport"] .numpad-drawer-header,
+[data-face="airport"] .snippets-drawer-header,
+[data-face="airport"] .sw-drawer-header {
+  background: #12141a;
+  border-bottom-color: #262a34;
+}
+
+[data-face="airport"] .numpad-drawer-title,
+[data-face="airport"] .snippets-drawer-title,
+[data-face="airport"] .sw-drawer-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+}
+
+[data-face="airport"] .numpad-drawer-badge,
+[data-face="airport"] .numpad-drawer-close,
+[data-face="airport"] .numpad-util-btn,
+[data-face="airport"] .snippets-drawer-badge,
+[data-face="airport"] .snippets-drawer-close,
+[data-face="airport"] .snippets-drawer-count,
+[data-face="airport"] .sw-drawer-badge,
+[data-face="airport"] .sw-drawer-close {
+  border-radius: 4px;
+}
+
+[data-face="airport"] .numpad-key {
+  border-radius: 6px;
+  border-color: #323746;
+  background: linear-gradient(180deg, #252934 0%, #1a1d25 100%);
+  color: #f3f5f9;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 4px 0 #0a0b0e,
+    0 6px 12px rgba(0, 0, 0, 0.45);
+}
+
+[data-face="airport"] .numpad-key-operator {
+  border-color: #463a22;
+  background: linear-gradient(180deg, #2b2519 0%, #1d1912 100%);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .numpad-key-control {
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #1d2028 0%, #14161d 100%);
+  color: #9ba2b2;
+}
+
+[data-face="airport"] .numpad-key-danger {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: linear-gradient(180deg, #2f1b1d 0%, #201214 100%);
+  color: #fca5a5;
+}
+
+[data-face="airport"] .numpad-key-enter {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #f5b935 0%, #c98f16 100%);
+  color: #111318;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.45),
+    0 4px 0 #6e4c07,
+    0 6px 16px rgba(245, 185, 53, 0.25);
+}
+
+[data-face="airport"] .numpad-key:active,
+[data-face="airport"] .numpad-key-active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.5),
+    0 1px 0 #0a0b0e;
+}
+
+/* Prompt Snippets — Solari Split-Flap Console Cards */
+[data-face="airport"] .snippets-cat-pill {
+  border-radius: 4px;
+  border-color: #2d3240;
+  background: linear-gradient(180deg, #1d2028 0%, #14171e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 0 var(--keycap-edge);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  color: #9ba0ae;
+}
+
+[data-face="airport"] .snippets-cat-pill-active {
+  background: linear-gradient(180deg, #ffca47 0%, #e4a624 100%);
+  border-color: #ffd366;
+  color: #0c0d10;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 2px 0 #7a5407;
+}
+
+[data-face="airport"] .snippet-card {
+  border-radius: 6px;
+  border-color: #2f3442;
+  background: linear-gradient(180deg, #20242e 0%, #161920 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 #0a0b0e,
+    0 4px 10px rgba(0, 0, 0, 0.42);
+}
+
+[data-face="airport"] .snippet-card-pasted {
+  border-color: #34d399;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(167, 243, 208, 0.25),
+    0 0 14px rgba(34, 197, 94, 0.22),
+    0 3px 0 #0a0b0e;
+}
+
+[data-face="airport"] .snippet-card-label {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3f0e6;
+}
+
+[data-face="airport"] .snippet-card-preview {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #9ba2b2;
+}
+
+[data-face="airport"] .snippet-cat-tag {
+  border-radius: 3px;
+  background: #111318;
+  border-color: #2a2e38;
+  color: #8b909e;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+
+[data-face="airport"] .snippet-autoenter-badge {
+  border-radius: 3px;
+  border-color: rgba(245, 185, 53, 0.65);
+  background: rgba(245, 185, 53, 0.2);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .snippet-pasted-badge {
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+[data-face="airport"] .snippet-enter-btn {
+  border-left-color: #2b303e;
+  background: linear-gradient(180deg, #27231a 0%, #1b1812 100%);
+  color: var(--accent);
+}
+
+[data-face="airport"] .snippet-enter-btn:active {
+  background: linear-gradient(180deg, #f5b935 0%, #c98f16 100%);
+  color: #0c0d10;
+}
+
+[data-face="airport"] .snippets-empty {
+  border-radius: 5px;
+  border-color: #2b303c;
+  background: #101216;
+}
+
+[data-face="airport"] .snippets-error-notice {
+  border-radius: 5px;
+}
+
+/* Superwhisper — Braun / Solari Tactile Instrument Controls */
+[data-face="airport"] .sw-toggle-btn-recording {
+  border-color: rgba(248, 113, 113, 0.78);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.3) 0%, rgba(185, 28, 28, 0.2) 100%);
+  color: #fecaca;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 0 #3f0c0c,
+    0 0 12px rgba(239, 68, 68, 0.28);
+}
+
+[data-face="airport"] .sw-toggle-btn-working:not(.sw-toggle-btn-active) {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0.1) 100%);
+  color: #bae6fd;
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card {
+  width: 130px;
+  height: 28px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  --flap-pin-w: 2px;
+  --flap-pin-h: 4.5px;
+  --flap-groove-h: 1.25px;
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot {
+  width: 6px;
+  height: 6px;
+  animation: none;
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot-ready {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.85);
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot-recording {
+  background: #ef4444;
+  box-shadow: 0 0 7px rgba(239, 68, 68, 0.9);
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot-working {
+  background: #38bdf8;
+  box-shadow: 0 0 7px rgba(56, 189, 248, 0.9);
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot-loading {
+  background: #ffbe2e;
+  box-shadow: 0 0 7px rgba(255, 190, 46, 0.9);
+}
+
+[data-face="airport"] .sw-phase-badge.flap-card .sw-phase-dot-offline {
+  background: #64748b;
+}
+
+[data-face="airport"] .sw-rec-timer {
+  color: #fca5a5;
+  border-radius: 4px;
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+[data-face="airport"] .sw-auto-enter-btn {
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1b1e26 0%, #12141a 100%);
+  border-color: #2d3240;
+  color: #9ba0ae;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .sw-auto-enter-btn-active {
+  border-color: rgba(245, 185, 53, 0.78);
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.28) 0%, rgba(245, 185, 53, 0.14) 100%);
+  color: var(--accent-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 163, 0.22),
+    0 0 10px rgba(245, 185, 53, 0.22);
+}
+
+[data-face="airport"] .sw-engine-tag {
+  border-radius: 3px;
+  background: #0e1014;
+  border-color: #262a34;
+  color: #9ba0ae;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+[data-face="airport"] .sw-engine-tag-local {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+[data-face="airport"] .sw-engine-track {
+  border-radius: 2px;
+  background: #14171e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+[data-face="airport"] .sw-engine-fill-ok {
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+}
+
+[data-face="airport"] .sw-engine-fill-warn {
+  background: linear-gradient(90deg, #d97706 0%, #ffbe2e 100%);
+}
+
+[data-face="airport"] .sw-engine-fill-danger {
+  background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+}
+
+[data-face="airport"] .sw-mic-alert {
+  border-radius: 5px;
+  border-color: rgba(245, 185, 53, 0.65);
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.18) 0%, rgba(245, 185, 53, 0.09) 100%);
+}
+
+[data-face="airport"] .sw-unmute-btn {
+  border-radius: 4px;
+  border-color: #ffd366;
+  background: linear-gradient(180deg, #ffca47 0%, #e4a624 100%);
+  color: #0c0d10;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 2px 0 #7a5407;
+}
+
+[data-face="airport"] .sw-dictate-btn {
+  border-radius: 6px;
+  border-color: #3a3f4f;
+  background: linear-gradient(180deg, #252934 0%, #181b23 100%);
+  color: #f3f0e6;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 4px 0 #08090c,
+    0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+[data-face="airport"] .sw-drawer-side .sw-dictate-btn {
+  font-size: 1.2rem;
+}
+
+[data-face="airport"] .sw-dictate-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.55),
+    0 1px 0 #08090c;
+}
+
+[data-face="airport"] .sw-dictate-btn-ready {
+  border-color: rgba(245, 185, 53, 0.5);
+}
+
+[data-face="airport"] .sw-dictate-btn-recording {
+  border-color: #fca5a5;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #5c0d0d,
+    0 0 24px rgba(239, 68, 68, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+[data-face="airport"] .sw-dictate-btn-recording:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #5c0d0d,
+    0 0 14px rgba(239, 68, 68, 0.35);
+}
+
+[data-face="airport"] .sw-dictate-btn-muted {
+  border-style: dashed;
+  border-color: rgba(245, 185, 53, 0.38);
+  background: linear-gradient(180deg, #171a21 0%, #111319 100%);
+  color: #8b909e;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 2px 0 #08090c;
+}
+
+[data-face="airport"] .sw-cancel-btn,
+[data-face="airport"] .sw-send-btn {
+  border-radius: 5px;
+  border-color: #2d3240;
+  background: linear-gradient(180deg, #1d2028 0%, #14171e 100%);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .sw-cancel-btn-enabled {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: linear-gradient(180deg, #2f1b1d 0%, #1f1214 100%);
+  color: #fca5a5;
+}
+
+[data-face="airport"] .sw-send-btn {
+  border-color: rgba(245, 185, 53, 0.55);
+  background: linear-gradient(180deg, #2a2417 0%, #1c1810 100%);
+  color: var(--accent-bright);
+}
+
+[data-face="airport"] .sw-send-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .sw-section-label {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+  color: #8b909e;
+}
+
+[data-face="airport"] .sw-device-row {
+  border-radius: 6px;
+  border-color: #2d3240;
+  background: linear-gradient(180deg, #1e212a 0%, #151820 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .sw-device-row-active {
+  border-color: rgba(245, 185, 53, 0.65);
+  background: linear-gradient(180deg, rgba(245, 185, 53, 0.18) 0%, rgba(245, 185, 53, 0.08) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 163, 0.16),
+    0 2px 0 var(--keycap-edge);
+}
+
+[data-face="airport"] .sw-device-dot-active {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 8px rgba(255, 190, 46, 0.78);
+}
+
+[data-face="airport"] .sw-device-label {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f3f0e6;
+}
+
+[data-face="airport"] .sw-device-muted-tag {
+  border-radius: 3px;
+  color: #fca5a5;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+}
+
+[data-face="airport"] .sw-devices-empty {
+  border-radius: 5px;
+  border-color: #2b303c;
+  background: #101216;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-face="airport"] .flap-half {
+    display: none;
+  }
+
+  [data-face="airport"] .flap-card > .flap-value,
+  [data-face="airport"] .clock-date.flap-card > .flap-value,
+  [data-face="airport"] .t3-count-pill.flap-card > .flap-value {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    opacity: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    line-height: 1;
+    color: var(--flap-fg, #f3f0e6);
+    text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-face="airport"] .flap-leaf-top,
+  [data-face="airport"] .flap-leaf-bottom,
+  [data-face="airport"] .flap-shade,
+  [data-face="airport"] .telemetry-metric-flip {
+    animation: none;
+  }
+
+  [data-face="airport"] .flap-card,
+  [data-face="airport"] .ws-pill,
+  [data-face="airport"] .bottom-tab,
+  [data-face="airport"] .face-switcher-btn,
+  [data-face="airport"] .telemetry-bar-fill,
+  [data-face="airport"] .media-cover-wrap,
+  [data-face="airport"] .media-player-pill,
+  [data-face="airport"] .media-progress-fill,
+  [data-face="airport"] .media-btn,
+  [data-face="airport"] .media-mic-btn,
+  [data-face="airport"] .snippets-toggle-btn,
+  [data-face="airport"] .snippets-cat-pill,
+  [data-face="airport"] .snippet-card,
+  [data-face="airport"] .snippet-enter-btn,
+  [data-face="airport"] .sw-toggle-btn,
+  [data-face="airport"] .sw-dictate-btn,
+  [data-face="airport"] .sw-cancel-btn,
+  [data-face="airport"] .sw-device-row,
+  [data-face="airport"] .sw-engine-fill,
+  [data-face="airport"] .latency-ping-btn {
+    transition: none;
+  }
+}

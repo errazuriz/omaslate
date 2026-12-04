@@ -1,0 +1,40 @@
+{
+  "name": "omaslate",
+  "version": "0.1.0",
+  "description": "Always-on companion Board PWA and Macropad for Omarchy / Hyprland",
+  "license": "MIT",
+  "keywords": [
+    "omarchy",
+    "hyprland",
+    "wayland",
+    "macropad",
+    "ipad",
+    "pwa",
+    "bun",
+    "preact"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "scripts": {
+    "dev": "bun run build && bun --watch src/bridge/index.ts",
+    "start": "bun run src/bridge/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "bench:latency": "bun run scripts/bench-latency.ts",
+    "snippets": "bun run scripts/omaslate-snippets.ts",
+    "install:service": "bash scripts/install-service.sh"
+  },
+  "dependencies": {
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,132 @@
+# OmaSlate Deck Config — Default Omarchy Preset
+# Edited live on save: invalid edits keep the last valid config active
+# and display a non-blocking banner on connected Surfaces.
+
+face: airport
+
+grid:
+  columns: 12
+  gap: 12
+  # Optional custom track weights (finite numbers in [0.1, 20]):
+  # rowWeights: [0.78, 1.24, 0.98]
+  # colWeights: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+widgets:
+  - id: t3-live
+    title: T3 Code Live
+    enabled: true
+    placement:
+      col: 1
+      row: 1
+      colSpan: 7
+      rowSpan: 3
+    # options:
+    #   webBaseUrl: "https://your-host.tailnet.ts.net:8443"
+
+  - id: system-clock
+    title: System & Clock
+    enabled: true
+    placement:
+      col: 8
+      row: 1
+      colSpan: 5
+      rowSpan: 1
+    options:
+      intervalMs: 2000
+
+  - id: media-audio
+    title: Media & Audio
+    enabled: true
+    placement:
+      col: 8
+      row: 2
+      colSpan: 5
+      rowSpan: 1
+
+  - id: macropad
+    title: Macropad
+    enabled: true
+    placement:
+      col: 8
+      row: 3
+      colSpan: 5
+      rowSpan: 1
+
+  # Example: multi-instance widget (reuse any Widget Type with a unique `id`)
+  # - id: clock-utc
+  #   type: system-clock
+  #   title: UTC Clock
+  #   surface: drawer # omit (or set "grid") to place on the main grid instead
+  #   options:
+  #     timeZone: "UTC"
+
+  # Example: hide a built-in on-demand top-bar drawer (`numpad`, `snippets`, `superwhisper`)
+  # - id: superwhisper
+  #   enabled: false
+
+macropad:
+  columns: 3
+  buttons:
+    - id: terminal
+      label: Terminal
+      icon: terminal
+      action:
+        kind: hyprctl
+        args: ["dispatch", "exec", "xdg-terminal-exec"]
+
+    # On Omarchy 4.x with Quickshell's built-in launcher, swap this command if preferred.
+    - id: launcher
+      label: Launcher
+      icon: search
+      action:
+        kind: hyprctl
+        args: ["dispatch", "exec", "omarchy-launch-walker"]
+
+    - id: toggle-float
+      label: Float
+      icon: layers
+      action:
+        kind: hyprctl
+        args: ["dispatch", "togglefloating"]
+
+    # Screenshot icons distinguish capture mode at a glance:
+    #   screenshot-region | screenshot-window | screenshot-fullscreen | screenshot-smart
+    # Optional `badge` (1-12 chars) labels the output target (e.g. CLIP, FILE, EDIT).
+    - id: screenshot
+      label: Area Shot
+      badge: CLIP
+      icon: screenshot-region
+      color: "#38bdf8"
+      action:
+        kind: hyprctl
+        args: ["dispatch", "exec", "omarchy-capture-screenshot region copy"]
+
+    - id: lock-screen
+      label: Lock
+      icon: lock
+      color: "#ef4444"
+      action:
+        kind: shell
+        command: "hyprlock"
+
+    # Slot 6 is intentionally left open in the 3x2 grid — customize it yourself
+    # or ask your coding agent to add a bespoke (or stateful!) button here.
+    # Example stateful button (`probe` runs only while a Surface is connected):
+    # - id: night-light
+    #   label: Night Light
+    #   icon: moon
+    #   action:
+    #     kind: shell
+    #     command: "pkill hyprsunset || hyprsunset -t 4200 &"
+    #   probe:
+    #     kind: shell
+    #     command: "pgrep -x hyprsunset >/dev/null && echo on || echo off"
+    #     intervalMs: 5000
+    #   states:
+    #     "on":
+    #       badge: "ON"
+    #       color: "#f59e0b"
+    #       active: true
+    #     "off":
+    #       badge: "OFF"
+    #       active: false

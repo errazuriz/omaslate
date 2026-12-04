@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="w-wth-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20232c" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+    <radialGradient id="w-wth-sun" cx="37" cy="23" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffde78" />
+      <stop offset="65%" stop-color="#f5b935" />
+      <stop offset="100%" stop-color="#dc9916" />
+    </radialGradient>
+  </defs>
+
+  <!-- Unified Hardware Tile -->
+  <rect width="64" height="64" rx="14" fill="url(#w-wth-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#2d323e" stroke-width="1.5" />
+  <path d="M14 1.75H50" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Minimal Instrument Sun Rays -->
+  <g stroke="#f5b935" stroke-width="2.5" stroke-linecap="round">
+    <line x1="39" y1="13" x2="39" y2="15.25" />
+    <line x1="47.25" y1="16.75" x2="45.75" y2="18.25" />
+    <line x1="50.5" y1="25" x2="48.25" y2="25" />
+    <line x1="30.75" y1="16.75" x2="32.25" y2="18.25" />
+  </g>
+
+  <!-- Warm Amber Sun Disc -->
+  <circle cx="39" cy="25" r="7.5" fill="url(#w-wth-sun)" />
+
+  <!-- Sculpted Foreground Cloud Horizon -->
+  <path
+    d="M20 45H39A5.5 5.5 0 1 0 37.9 34.1A8.5 8.5 0 0 0 21.3 32.1A6.5 6.5 0 1 0 20 45Z"
+    fill="#181b22"
+    stroke="#f3f0e6"
+    stroke-width="2.75"
+    stroke-linejoin="round"
+  />
+</svg>

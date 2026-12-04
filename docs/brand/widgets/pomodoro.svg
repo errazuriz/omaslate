@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="w-pom-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20232c" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+    <linearGradient id="w-pom-amber" x1="20" y1="20" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd25a" />
+      <stop offset="100%" stop-color="#e39f19" />
+    </linearGradient>
+  </defs>
+
+  <!-- Unified Hardware Tile -->
+  <rect width="64" height="64" rx="14" fill="url(#w-pom-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#2d323e" stroke-width="1.5" />
+  <path d="M14 1.75H50" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Top Stopwatch Plunger Crown & Side Lug -->
+  <rect x="27.25" y="13" width="9.5" height="3.25" rx="1.625" fill="#f3f0e6" />
+  <rect x="30.5" y="16" width="3" height="3.5" fill="#707789" />
+  <line x1="43" y1="22.25" x2="45.75" y2="19.5" stroke="#707789" stroke-width="2.75" stroke-linecap="round" />
+
+  <!-- Recessed Dial Face & Track Ring -->
+  <circle cx="32" cy="35" r="14" fill="#0d0f13" stroke="#343947" stroke-width="3" />
+
+  <!-- Active Warm Amber Countdown Sweep Arc (225 deg) -->
+  <path
+    d="M32 21 A14 14 0 1 1 22.1 44.9"
+    stroke="url(#w-pom-amber)"
+    stroke-width="3.25"
+    stroke-linecap="round"
+  />
+
+  <!-- Crisp Ivory Focus Hand & Center Cap -->
+  <line x1="32" y1="35" x2="32" y2="27.25" stroke="#f3f0e6" stroke-width="2.75" stroke-linecap="round" />
+  <circle cx="32" cy="35" r="2.5" fill="#f3f0e6" />
+</svg>

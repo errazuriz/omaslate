@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="w-mac-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20232c" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+    <linearGradient id="w-mac-key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#292e39" />
+      <stop offset="100%" stop-color="#1a1d24" />
+    </linearGradient>
+    <linearGradient id="w-mac-amber" x1="34" y1="34" x2="49" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd159" />
+      <stop offset="100%" stop-color="#e39f19" />
+    </linearGradient>
+  </defs>
+
+  <!-- Unified Hardware Tile -->
+  <rect width="64" height="64" rx="14" fill="url(#w-mac-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#2d323e" stroke-width="1.5" />
+  <path d="M14 1.75H50" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Keycap Recessed Base Shadows -->
+  <rect x="15" y="17" width="15" height="15" rx="4" fill="#090a0d" />
+  <rect x="34" y="17" width="15" height="15" rx="4" fill="#090a0d" />
+  <rect x="15" y="36" width="15" height="15" rx="4" fill="#090a0d" />
+  <rect x="34" y="36" width="15" height="15" rx="4" fill="#090a0d" />
+
+  <!-- Top-Left Tactile Keycap -->
+  <rect x="15" y="15" width="15" height="15" rx="4" fill="url(#w-mac-key)" stroke="#f3f0e6" stroke-opacity="0.82" stroke-width="2" />
+  <rect x="20" y="21.25" width="5" height="2.5" rx="1.25" fill="#8b909e" />
+
+  <!-- Top-Right Tactile Keycap -->
+  <rect x="34" y="15" width="15" height="15" rx="4" fill="url(#w-mac-key)" stroke="#f3f0e6" stroke-opacity="0.82" stroke-width="2" />
+  <circle cx="41.5" cy="22.5" r="1.75" fill="#8b909e" />
+
+  <!-- Bottom-Left Tactile Keycap -->
+  <rect x="15" y="34" width="15" height="15" rx="4" fill="url(#w-mac-key)" stroke="#f3f0e6" stroke-opacity="0.82" stroke-width="2" />
+  <circle cx="22.5" cy="41.5" r="1.75" fill="#8b909e" />
+
+  <!-- Bottom-Right Active Illuminated Amber Macro Key -->
+  <rect x="34" y="34" width="15" height="15" rx="4" fill="url(#w-mac-amber)" />
+  <path d="M39.75 38.75L43.5 41.5L39.75 44.25" stroke="#111318" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

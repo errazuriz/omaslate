@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="w-clk-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20232c" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+    <linearGradient id="w-clk-amber" x1="17" y1="47.5" x2="39" y2="47.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#df9e1b" />
+      <stop offset="100%" stop-color="#ffcf54" />
+    </linearGradient>
+  </defs>
+
+  <!-- Unified Hardware Tile -->
+  <rect width="64" height="64" rx="14" fill="url(#w-clk-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#2d323e" stroke-width="1.5" />
+  <path d="M14 1.75H50" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" />
+
+  <!-- Precision Clock Instrument Dial -->
+  <circle cx="32" cy="27" r="13" fill="#0d0f13" stroke="#f3f0e6" stroke-width="2.75" />
+
+  <!-- Cardinal Dial Ticks -->
+  <g stroke="#6b7284" stroke-width="1.75" stroke-linecap="round">
+    <line x1="32" y1="17.25" x2="32" y2="18.5" />
+    <line x1="32" y1="35.5" x2="32" y2="36.75" />
+    <line x1="22.25" y1="27" x2="23.5" y2="27" />
+    <line x1="40.5" y1="27" x2="41.75" y2="27" />
+  </g>
+
+  <!-- Clock Hands + Amber Pivot Jewel -->
+  <path d="M32 20.5V27L37.25 29.5" stroke="#f3f0e6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="27" r="2.35" fill="#f5b935" />
+
+  <!-- Host Telemetry Gauge Track (CPU / Memory) -->
+  <rect x="16" y="45" width="32" height="5.5" rx="2.75" fill="#0c0d10" stroke="#313644" stroke-width="1.25" />
+  <rect x="17.75" y="46.5" width="19.5" height="2.5" rx="1.25" fill="url(#w-clk-amber)" />
+  <!-- Segmented Gauge Divider Notches -->
+  <line x1="24" y1="45.75" x2="24" y2="49.75" stroke="#0c0d10" stroke-width="1.25" />
+  <line x1="30.5" y1="45.75" x2="30.5" y2="49.75" stroke="#0c0d10" stroke-width="1.25" />
+  <line x1="37" y1="45.75" x2="37" y2="49.75" stroke="#0c0d10" stroke-width="1.25" />
+</svg>

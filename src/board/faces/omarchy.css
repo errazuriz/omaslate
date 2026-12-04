@@ -1,0 +1,658 @@
+/*
+ * OmaSlate Face: "omarchy"
+ * Clean, refined modern desktop companion driven live by :root CSS custom
+ * properties (--bg, --surface, --fg, --muted, --accent, --border) synced
+ * from the Host's active Omarchy Theme (supports both dark and light themes).
+ */
+
+[data-face="omarchy"] {
+  --radius: 14px;
+}
+
+[data-face="omarchy"].board-shell,
+[data-face="omarchy"] .top-bar,
+[data-face="omarchy"] .top-bar-divider,
+[data-face="omarchy"] .widget-card,
+[data-face="omarchy"] .widget-card-header,
+[data-face="omarchy"] .bottom-tabs,
+[data-face="omarchy"] .face-switcher-btn,
+[data-face="omarchy"] .status-led,
+[data-face="omarchy"] .status-pill,
+[data-face="omarchy"] .latency-popover,
+[data-face="omarchy"] .latency-ping-btn,
+[data-face="omarchy"] .ws-pill,
+[data-face="omarchy"] .clock-date,
+[data-face="omarchy"] .media-now-playing,
+[data-face="omarchy"] .media-player-pill,
+[data-face="omarchy"] .media-btn,
+[data-face="omarchy"] .media-volume-readout,
+[data-face="omarchy"] .media-mic-btn,
+[data-face="omarchy"] .snippets-toggle-btn,
+[data-face="omarchy"] .snippets-drawer,
+[data-face="omarchy"] .snippets-cat-pill,
+[data-face="omarchy"] .snippet-card,
+[data-face="omarchy"] .snippet-enter-btn,
+[data-face="omarchy"] .sw-toggle-btn,
+[data-face="omarchy"] .sw-drawer,
+[data-face="omarchy"] .sw-dictate-btn,
+[data-face="omarchy"] .sw-cancel-btn,
+[data-face="omarchy"] .sw-device-row {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+[data-face="omarchy"].board-shell {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+[data-face="omarchy"] .top-bar {
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  border-bottom: 1px solid var(--border);
+}
+
+[data-face="omarchy"] .top-bar-divider {
+  background: var(--border);
+}
+
+[data-face="omarchy"] .status-led-connected {
+  background: var(--success);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 24%, transparent);
+}
+
+[data-face="omarchy"] .status-pill {
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .status-pill-connecting,
+[data-face="omarchy"] .status-pill-reconnecting {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .status-pill-disconnected,
+[data-face="omarchy"] .status-pill-locked {
+  background: color-mix(in srgb, var(--danger) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 65%, var(--border));
+  color: var(--danger);
+}
+
+[data-face="omarchy"] .latency-popover {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--bg) 65%, transparent);
+}
+
+[data-face="omarchy"] .latency-ping-row,
+[data-face="omarchy"] .latency-metrics-grid,
+[data-face="omarchy"] .latency-recent-row {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .ws-pill {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .ws-pill-occupied {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+[data-face="omarchy"] .ws-pill-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Compact Single-Button Face Toggle */
+[data-face="omarchy"] .face-switcher-btn {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 48%, var(--surface));
+  border-color: var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+[data-face="omarchy"] .face-switcher-btn[data-overridden="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .face-switcher-btn[data-overridden="true"] .face-switcher-icon {
+  color: var(--accent);
+}
+
+/* Modern Elevated Cards */
+[data-face="omarchy"] .widget-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--bg) 45%, transparent);
+}
+
+[data-face="omarchy"] .widget-card-header {
+  background: color-mix(in srgb, var(--fg) 2.5%, var(--surface));
+  border-bottom: 1px solid var(--border);
+  padding: 11px 16px;
+}
+
+[data-face="omarchy"] .widget-card-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .clock-time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.85rem, 3.3vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .clock-sep {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+[data-face="omarchy"] .clock-date {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .telemetry-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 10%, var(--bg));
+}
+
+[data-face="omarchy"] .telemetry-bar-cpu {
+  background: var(--accent);
+}
+
+[data-face="omarchy"] .telemetry-bar-mem {
+  background: color-mix(in srgb, var(--fg) 58%, var(--accent));
+}
+
+/* Media & Audio Widget — Omarchy Theme Synced */
+[data-face="omarchy"] .media-now-playing {
+  background: color-mix(in srgb, var(--bg) 52%, var(--surface));
+  border-color: var(--border);
+  border-radius: 12px;
+}
+
+[data-face="omarchy"] .media-ambient-backdrop {
+  display: block;
+}
+
+[data-face="omarchy"] .media-status-badge {
+  background: color-mix(in srgb, var(--surface) 80%, var(--bg));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .media-player-pill {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .media-btn {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  border-color: var(--border);
+  border-radius: 10px;
+}
+
+[data-face="omarchy"] .media-btn-playing {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+[data-face="omarchy"] .media-btn-seeking {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .media-progress-track {
+  background: color-mix(in srgb, var(--fg) 14%, var(--bg));
+}
+
+[data-face="omarchy"] .media-progress-fill-playing {
+  background: var(--accent);
+}
+
+[data-face="omarchy"] .media-mute-active {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 65%, var(--border));
+  color: var(--danger);
+}
+
+[data-face="omarchy"] .media-volume-readout {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  border-color: var(--border);
+  border-radius: 8px;
+}
+
+[data-face="omarchy"] .media-mic-btn {
+  border-radius: 12px;
+}
+
+[data-face="omarchy"] .media-mic-device {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+[data-face="omarchy"] .media-mic-live {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+[data-face="omarchy"] .media-mic-live .media-mic-device {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[data-face="omarchy"] .media-mic-muted {
+  background: color-mix(in srgb, var(--bg) 48%, var(--surface));
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .media-mic-muted .media-mic-device {
+  color: var(--muted);
+  opacity: 1;
+}
+
+[data-face="omarchy"] .media-mic-muted .media-mic-hint {
+  color: var(--muted);
+}
+
+/* T3 Code Live — Omarchy Theme Integration with Vivid Phase Accents */
+[data-face="omarchy"] .t3-card-header {
+  padding: 4px 16px;
+  min-height: 38px;
+}
+
+[data-face="omarchy"] .t3-chime-btn {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 52%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .t3-chime-btn-on {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .t3-row {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface));
+  border-color: var(--border);
+  border-left-color: var(--t3-phase-color, var(--border));
+}
+
+[data-face="omarchy"] .t3-row-urgent {
+  border-color: color-mix(in srgb, var(--t3-phase-color) 60%, var(--border));
+  background: linear-gradient(
+    90deg,
+    var(--t3-phase-bg) 0%,
+    color-mix(in srgb, var(--bg) 35%, var(--surface)) 55%
+  );
+}
+
+[data-face="omarchy"] .t3-action-btn {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .t3-resume-btn {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+[data-face="omarchy"] .bottom-tabs {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+[data-face="omarchy"] .bottom-tab {
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .bottom-tab-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .config-error-banner {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--danger) 50%, var(--border));
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .toast {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .toast-error {
+  border-color: var(--danger);
+}
+
+/* Numpad & On-Touch Drawers — Omarchy Theme Integration */
+[data-face="omarchy"] .numpad-toggle-btn,
+[data-face="omarchy"] .snippets-toggle-btn,
+[data-face="omarchy"] .sw-toggle-btn {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 48%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .numpad-toggle-btn-active,
+[data-face="omarchy"] .snippets-toggle-btn-active,
+[data-face="omarchy"] .sw-toggle-btn-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+[data-face="omarchy"] .sw-toggle-btn-recording {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 70%, var(--border));
+  color: var(--danger);
+}
+
+[data-face="omarchy"] .sw-toggle-btn-working:not(.sw-toggle-btn-active) {
+  background: color-mix(in srgb, #38bdf8 14%, var(--surface));
+  border-color: color-mix(in srgb, #38bdf8 55%, var(--border));
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .numpad-drawer,
+[data-face="omarchy"] .snippets-drawer,
+[data-face="omarchy"] .sw-drawer {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 16px;
+}
+
+[data-face="omarchy"] .numpad-drawer-fullscreen,
+[data-face="omarchy"] .snippets-drawer-fullscreen,
+[data-face="omarchy"] .sw-drawer-fullscreen {
+  border-radius: 0;
+}
+
+[data-face="omarchy"] .numpad-key {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .numpad-key-enter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Prompt Snippets — Omarchy Live Theme Tokens */
+[data-face="omarchy"] .snippets-cat-pill {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 46%, var(--surface));
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .snippets-cat-pill-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+[data-face="omarchy"] .snippet-card {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .snippet-card-pasted {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 16%, var(--surface));
+}
+
+[data-face="omarchy"] .snippet-cat-tag {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 60%, var(--surface));
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .snippet-autoenter-badge {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .snippet-enter-btn {
+  border-left-color: var(--border);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .snippet-enter-btn:active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[data-face="omarchy"] .snippets-error-notice {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 50%, var(--border));
+  color: var(--fg);
+}
+
+/* Superwhisper — Omarchy Live Theme Integration */
+[data-face="omarchy"] .sw-phase-badge {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 48%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .sw-phase-badge-recording {
+  background: color-mix(in srgb, var(--danger) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 65%, var(--border));
+  color: var(--danger);
+}
+
+[data-face="omarchy"] .sw-phase-badge-working {
+  background: color-mix(in srgb, #38bdf8 16%, var(--surface));
+  border-color: color-mix(in srgb, #38bdf8 60%, var(--border));
+  color: #38bdf8;
+}
+
+[data-face="omarchy"] .sw-phase-badge-loading {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .sw-phase-badge-offline {
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .sw-auto-enter-btn {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .sw-auto-enter-btn-active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .sw-engine-tag {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .sw-engine-tag-local {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+  color: color-mix(in srgb, var(--success) 82%, var(--fg));
+}
+
+[data-face="omarchy"] .sw-engine-track {
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+}
+
+[data-face="omarchy"] .sw-mic-alert {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+[data-face="omarchy"] .sw-unmute-btn {
+  border-radius: 8px;
+}
+
+[data-face="omarchy"] .sw-dictate-btn {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  letter-spacing: 0.1em;
+}
+
+[data-face="omarchy"] .sw-drawer-side .sw-dictate-btn {
+  font-size: 1.02rem;
+}
+
+[data-face="omarchy"] .sw-dictate-btn-recording {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+}
+
+[data-face="omarchy"] .sw-dictate-btn-muted {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--bg) 60%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .sw-cancel-btn,
+[data-face="omarchy"] .sw-send-btn {
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg) 48%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .sw-cancel-btn-enabled {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  color: var(--danger);
+}
+
+[data-face="omarchy"] .sw-send-btn {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  color: var(--accent);
+}
+
+[data-face="omarchy"] .sw-device-row {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .sw-device-row-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+
+[data-face="omarchy"] .sw-locked-hint {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 50%, var(--border));
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-face="omarchy"].board-shell,
+  [data-face="omarchy"] .top-bar,
+  [data-face="omarchy"] .top-bar-divider,
+  [data-face="omarchy"] .widget-card,
+  [data-face="omarchy"] .widget-card-header,
+  [data-face="omarchy"] .bottom-tabs,
+  [data-face="omarchy"] .face-switcher-btn,
+  [data-face="omarchy"] .status-led,
+  [data-face="omarchy"] .status-pill,
+[data-face="omarchy"] .latency-popover,
+[data-face="omarchy"] .latency-ping-btn,
+  [data-face="omarchy"] .ws-pill,
+  [data-face="omarchy"] .clock-date,
+  [data-face="omarchy"] .telemetry-bar-fill,
+  [data-face="omarchy"] .media-now-playing,
+  [data-face="omarchy"] .media-cover-wrap,
+  [data-face="omarchy"] .media-player-pill,
+  [data-face="omarchy"] .media-progress-fill,
+  [data-face="omarchy"] .media-btn,
+  [data-face="omarchy"] .media-volume-readout,
+  [data-face="omarchy"] .media-mic-btn,
+  [data-face="omarchy"] .snippets-toggle-btn,
+  [data-face="omarchy"] .snippets-drawer,
+  [data-face="omarchy"] .snippets-cat-pill,
+  [data-face="omarchy"] .snippet-card,
+  [data-face="omarchy"] .snippet-enter-btn,
+  [data-face="omarchy"] .sw-toggle-btn,
+  [data-face="omarchy"] .sw-drawer,
+  [data-face="omarchy"] .sw-dictate-btn,
+  [data-face="omarchy"] .sw-cancel-btn,
+  [data-face="omarchy"] .sw-device-row,
+  [data-face="omarchy"] .sw-engine-fill,
+  [data-face="omarchy"] .latency-popover,
+  [data-face="omarchy"] .latency-ping-btn {
+    transition: none;
+  }
+}

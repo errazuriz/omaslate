@@ -1,0 +1,48 @@
+# OmaSlate Snippets Config — Default Prompt Snippets Preset
+# Shared single source of truth for the Board TXT drawer and `omaslate-snippets`.
+# Edited live on save: invalid edits keep the last valid snippets active.
+# Supports full UTF-8, multilingual text, accents, emoji, and multiline strings.
+
+snippets:
+  - id: continue
+    label: Continue
+    text: "continue"
+    category: dev
+    autoEnter: true
+
+  - id: explain-concise
+    label: Explain Concisely
+    text: "Explain this concisely and point to the exact code involved."
+    category: dev
+    autoEnter: false
+
+  - id: verify-tests
+    label: Verify Tests
+    text: "Run bun test and typecheck, and fix any failures before wrapping up."
+    category: dev
+    autoEnter: false
+
+  - id: review-tdd
+    label: Review with TDD
+    text: "Review the changes following TDD and verify everything with bun test."
+    category: review
+    autoEnter: false
+
+  - id: diff-review
+    label: Code Review
+    text: "Review this diff for bugs, edge cases, and possible simplifications."
+    category: review
+    autoEnter: false
+
+  - id: clean-commit
+    label: Clean Commit
+    text: "Create a clean commit with a concise message explaining why."
+    category: git
+    autoEnter: false
+
+  # UTF-8 / multilingual example
+  - id: continua
+    label: Continúa
+    text: "continua"
+    category: dev
+    autoEnter: false

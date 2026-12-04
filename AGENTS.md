@@ -1,0 +1,41 @@
+# OmaSlate
+
+Companion **Board** & **Macropad** PWA for Omarchy / Hyprland (Bun/TypeScript **Bridge** + Preact **Board** over Tailscale HTTPS).
+
+## Repo Map
+
+- `src/shared/types.ts` — Shared WebSocket protocol, `DeckConfig`, widget state types, and `ActionResult` contracts.
+- `src/bridge/` — Host daemon: `server.ts` (HTTP/WS hub + idle suspension), `action-executor.ts` (`hyprlock` guard + Hyprland Socket1 IPC), `deck-config.ts` / `snippets-config.ts` (live YAML hot-reload), `paste-engine.ts`, `widget-factories.ts` (central provider registry), and `widgets/*.ts`.
+- `src/board/` — Preact PWA: `app.tsx`, `use-board-state.ts` (WS reconnect + wake watchdog), `widget-registry.tsx` (central view/drawer registry), `split-flap.tsx`, `tactile.ts`, `icons.tsx`, `styles.css`, `faces/{airport,omarchy}.css`, and `widgets/*.tsx`.
+- `tests/` — Fast Bun unit & integration tests (keep total suite `< 1s`; never send live desktop keystrokes or touch user configs).
+- `config.example.yaml` / `snippets.example.yaml` — Default public seed presets (user runtime configs live under `~/.config/omaslate/`).
+
+## Verification Commands
+
+```bash
+bun test           # Fast TDD suite (< 1s)
+bun run typecheck  # Strict TypeScript check (tsc --noEmit)
+bun run build      # Bundle Preact Board PWA into dist/public/ with buildId
+```
+
+## Core Invariants
+
+- **Zero idle overhead:** Providers with timers or child processes must implement `setActive(active: boolean)` and stop all polling/watchers when suspended.
+- **Session lock boundary:** Every desktop-mutating action must check `actionExecutor.guardLocked()`; mid-sequence re-checks after sleeps must pass `{ fresh: true }`.
+- **Host-only secrets:** Never leak raw shell commands, `config.macropad`, device UUIDs, or unredacted `homedir()` paths to Board clients (use `redactHomePath` and factory `sanitizeOptions`).
+- **Two Faces:** All Board UI must render cleanly in both `airport` and `omarchy` Faces at `1024×665` (iPad landscape, `0px` overflow) and `390×844` (iPhone portrait).
+- **Stateful Macropad buttons:** Buttons in `config.yaml` support optional `badge`, `probe` (`shell` or `file`, paused when idle), and per-state `states` overrides.
+
+## Agent Skills & Guides
+
+### Adding a Widget
+
+Agent-first recipe for adding a new **Widget Type** (zero-scatter 2-entry registration seam, minimal Bridge/Board skeletons, Faces & touch rules, and ADR-0005 TDD checklist). See `docs/agents/adding-a-widget.md`.
+
+### Domain Docs
+
+Single-context (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/agents/domain.md`.
+
+### Brand & Icon System
+
+Color tokens, app mark, and modular 64×64 widget icon grammar. See `docs/brand/README.md`.

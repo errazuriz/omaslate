@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cc-chassis" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222630" />
+      <stop offset="100%" stop-color="#12141a" />
+    </linearGradient>
+    <linearGradient id="cc-key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#333947" />
+      <stop offset="100%" stop-color="#21252f" />
+    </linearGradient>
+    <radialGradient id="cc-beacon" cx="45" cy="15" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe07d" />
+      <stop offset="55%" stop-color="#f5b935" />
+      <stop offset="100%" stop-color="#d49014" />
+    </radialGradient>
+    <radialGradient id="cc-beacon-halo" cx="47" cy="17" r="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5b935" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#f5b935" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Dieter Rams / Braun-inspired anodized console housing -->
+  <rect width="64" height="64" rx="14" fill="url(#cc-chassis)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#333946" stroke-width="1.5" />
+
+  <!-- Recessed instrument console bay -->
+  <rect x="6.5" y="6.5" width="51" height="51" rx="9.5" fill="#0a0b0e" stroke="#1e222b" stroke-width="1" />
+
+  <!-- Top Row Left: Recessed Readout Window (cols 1-2) -->
+  <rect x="11" y="11" width="27" height="12" rx="3" fill="#161920" stroke="#282d39" stroke-width="1" />
+  <rect x="14.5" y="15.5" width="14" height="3" rx="1.5" fill="#f3f0e6" />
+  <rect x="31" y="15.5" width="3.5" height="3" rx="1.5" fill="#636a7c" />
+
+  <!-- Top Row Right: Single Warm Amber Signal Beacon (col 3) -->
+  <circle cx="47" cy="17" r="8" fill="url(#cc-beacon-halo)" />
+  <circle cx="47" cy="17" r="6" fill="url(#cc-beacon)" />
+  <circle cx="45.1" cy="15.1" r="1.4" fill="#fff7dc" opacity="0.72" />
+
+  <!-- Middle Row: 3 Tactile Console Keys -->
+  <rect x="11" y="26" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+  <rect x="26" y="26" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+  <rect x="41" y="26" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+
+  <!-- Bottom Row: 3 Tactile Console Keys -->
+  <rect x="11" y="41" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+  <rect x="26" y="41" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+  <rect x="41" y="41" width="12" height="12" rx="3" fill="url(#cc-key)" stroke="#434a5c" stroke-width="1" />
+
+  <!-- Subtle machined top-lip highlights on keys -->
+  <g stroke="#ffffff" stroke-opacity="0.1" stroke-width="0.9" stroke-linecap="round">
+    <line x1="13.5" y1="27.25" x2="20.5" y2="27.25" />
+    <line x1="28.5" y1="27.25" x2="35.5" y2="27.25" />
+    <line x1="43.5" y1="27.25" x2="50.5" y2="27.25" />
+    <line x1="13.5" y1="42.25" x2="20.5" y2="42.25" />
+    <line x1="28.5" y1="42.25" x2="35.5" y2="42.25" />
+    <line x1="43.5" y1="42.25" x2="50.5" y2="42.25" />
+  </g>
+</svg>
