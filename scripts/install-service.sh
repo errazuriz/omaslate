@@ -16,13 +16,14 @@ UNIT_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/systemd/user"
 UNIT_PATH="${UNIT_DIR}/omaslate.service"
 BIN_DIR="${HOME}/.local/bin"
 BIN_PATH="${BIN_DIR}/omaslate-snippets"
+CANVAS_BIN_PATH="${BIN_DIR}/omaslate-canvas"
 PORT="${OMASLATE_PORT:-8765}"
 
 echo "[omaslate] 1/5 Building Board PWA..."
 cd "${ROOT_DIR}"
 "${BUN_BIN}" run build
 
-echo "[omaslate] 2/5 Installing omaslate-snippets CLI wrapper at ${BIN_PATH}..."
+echo "[omaslate] 2/5 Installing CLI wrappers at ${BIN_PATH} and ${CANVAS_BIN_PATH}..."
 mkdir -p "${BIN_DIR}"
 cat > "${BIN_PATH}" <<EOF
 #!/usr/bin/env bash
@@ -30,6 +31,13 @@ set -euo pipefail
 exec "${BUN_BIN}" run "${ROOT_DIR}/scripts/omaslate-snippets.ts" "\$@"
 EOF
 chmod +x "${BIN_PATH}"
+
+cat > "${CANVAS_BIN_PATH}" <<EOF
+#!/usr/bin/env bash
+set -euo pipefail
+exec "${BUN_BIN}" run "${ROOT_DIR}/scripts/omaslate-canvas.ts" "\$@"
+EOF
+chmod +x "${CANVAS_BIN_PATH}"
 
 escape_sed_replacement() {
   printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'

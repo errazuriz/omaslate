@@ -28,6 +28,13 @@
 </p>
 </details>
 
+<details>
+<summary>Preview the first-class <strong>Agent Canvas</strong> (<code>[ BOARD | CANVAS ]</code> + D2 <code>--sketch</code> + quick-reply chips)</summary>
+<p align="center">
+  <img src="docs/brand/preview-canvas.png" alt="OmaSlate Agent Canvas Preview (iPad Landscape)" width="840">
+</p>
+</details>
+
 ---
 
 ## Highlights
@@ -35,13 +42,18 @@
 ### 4 Built-in Widgets
 - **T3 Code Live (`t3-live`)** — Read-only SQLite monitor for local T3 Code agent threads, sorted by urgency (`perm`, `input`, `failed`, `limited`, `working`, `starting`, `waiting`, `done`) with one-tap focus and context-free `Resume`.
 - **System & Clock (`system-clock`)** — Live clock alongside lightweight host CPU and memory telemetry.
-- **Media & Audio (`media-audio`)** — Event-driven *Now Playing* console (`dbus-monitor` + `playerctl`) with album art, client-interpolated progress & long-press `±10 s` seek, multi-player switching, PipeWire output volume/mute (`wpctl`), and an active microphone mute toggle.
+- **Media & Audio (`media-audio`)** — Event-driven *Now Playing* console (`dbus-monitor` + `playerctl`) with album art, interactive touch-scrubbable track progress (`setPosition`) & long-press `±10 s` seek, multi-player switching, PipeWire output volume/mute (`wpctl`), and an active microphone mute toggle.
 - **Macropad (`macropad`)** — Declarative touch button grid executing `hyprctl`, `key` (`wtype`), `shell`, and multi-step `macro` actions, with optional keycap `badge` legends, semantic screenshot icons, and live **stateful buttons** (`probe` + `states`). The default 3×2 preset leaves slot 6 intentionally open for your own (or agent-crafted) custom button.
 
 ### 3 On-Touch Top-Bar Drawers
 - **`123` Numpad** — Floating touch numpad dispatching keystrokes directly into the focused window via Hyprland `sendshortcut`.
 - **`TXT` Prompt Snippets** — Categorized, UTF-8 / multiline prompt snippets pasted cleanly via clipboard save/restore (terminal-aware `Ctrl+Shift+V` vs `Ctrl+V` + optional `autoEnter`), backed by the exact same YAML file as the `omaslate-snippets` (`walker --dmenu`) keyboard launcher on your Linux host.
-- **`SW` Superwhisper** — Live dictation phase LED, one-tap dictation toggle, and microphone input switcher for local `superwhisper` users.
+- **`SW` Superwhisper** — Live dictation phase LED, one-tap dictation toggle, and microphone input switcher for local `superwhisper` users — usable on top of both `BOARD` and `CANVAS`.
+
+### First-Class Agent Canvas (`[ BOARD | CANVAS ]`)
+- **Persistent Top-Bar View Switcher** — Flip seamlessly between your widget deck (`BOARD`) and vector whiteboard (`CANVAS`) under the same top bar, with an unread pulse dot when an agent pushes new diagrams and optional `--focus` auto-switch.
+- **Minimalist Paper Stage** — `Paper White` default + instant `airport`/`omarchy` Face toggle via CSS tokens, native touch pan & focal pinch-zoom (0 extra frontend deps), multi-board slides, ephemeral highlight/caption walkthrough cues, and a compact bottom HUD pill (`← 1/N →`, `Fit`, `Paper / Face`, `⋯`).
+- **Dynamic Quick-Reply Chips + MCP `2025-11-25`** — Coding agents push **Mermaid**, optional **D2** (`--sketch`), or sanitized **SVG** diagrams via the dual-mode `omaslate-canvas` binary (MCP `2025-11-25` stdio server with `structuredContent` + tool annotations, or CLI mirror) over a local `0600` Unix socket, and can attach up to 4 optional quick-reply `choices` routed through `PasteEngine` (tap body to paste without `Enter`, tap `↵` to send in 1 tap, guarded by `hyprlock`). See [docs/agents/canvas-skill.md](docs/agents/canvas-skill.md).
 
 ### 2 Pluggable Faces
 - **`airport` (default)** — Tactile split-flap departures-board aesthetic with high-contrast legibility for glanceable desk use.
@@ -74,6 +86,7 @@
 - `wtype` — for `kind: key` Macropad actions
 - `walker` — for the `omaslate-snippets` host keyboard launcher (`walker --dmenu`)
 - `t3` — for the **T3 Code Live** widget and `Resume` action
+- `d2` (`pacman -S d2`) — optional diagram engine for **Agent Canvas** (`format: "d2"` + `--sketch` hand-drawn mode; Mermaid & SVG work built-in with zero external binaries)
 - `superwhisper` — for the `SW` dictation & mic switcher drawer
 
 > **Omarchy compatibility:** Built and tested on **Omarchy 3.8.5** (Hyprland). Core features (Hyprland IPC, `colors.toml` theme sync, Media/PipeWire, T3 Live, stateful Macropad, Snippets, Superwhisper) work on **Omarchy 4.x** as well — if your Omarchy 4.x setup uses Quickshell's launcher or `omasnap` flags, adjust the `Launcher` / `Area Shot` entries in `~/.config/omaslate/config.yaml`.
@@ -91,7 +104,7 @@ bun install
 bun run install:service
 ```
 
-`bun run install:service` builds the Board PWA, installs the `~/.local/bin/omaslate-snippets` CLI wrapper, enables `omaslate.service` under `systemd --user`, verifies `http://127.0.0.1:8765/health`, and configures `tailscale serve` on port `8765`.
+`bun run install:service` builds the Board PWA, installs the `~/.local/bin/omaslate-snippets` and `~/.local/bin/omaslate-canvas` wrappers, enables `omaslate.service` under `systemd --user`, verifies `http://127.0.0.1:8765/health`, and configures `tailscale serve` on port `8765`.
 
 ### Add to iPad / iPhone Home Screen
 

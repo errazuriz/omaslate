@@ -128,22 +128,11 @@ export const SystemClockWidget = memo(function SystemClockWidget({
   const memScale = Math.max(0, Math.min(100, memPercent ?? 0)) / 100;
 
   return (
-    <div class="widget-clock">
-      <div class="clock-header-row">
-        <div class="clock-time" aria-label={time}>
-          <SplitFlapDigit slot={slots[0]!} slotIndex={0} />
-          <SplitFlapDigit slot={slots[1]!} slotIndex={1} />
-          <span class="clock-sep" aria-hidden="true">
-            :
-          </span>
-          <SplitFlapDigit slot={slots[2]!} slotIndex={2} />
-          <SplitFlapDigit slot={slots[3]!} slotIndex={3} />
-          <span class="clock-sep" aria-hidden="true">
-            :
-          </span>
-          <SplitFlapDigit slot={slots[4]!} slotIndex={4} />
-          <SplitFlapDigit slot={slots[5]!} slotIndex={5} />
-        </div>
+    <div class="widget-clock-shell">
+      <div class="widget-card-header clock-card-header">
+        <span class="widget-card-title">
+          {config?.title ?? config?.id ?? "System & Clock"}
+        </span>
         <SplitFlapCard
           className="clock-date"
           toneClass="flap-tone-amber-dark"
@@ -152,49 +141,68 @@ export const SystemClockWidget = memo(function SystemClockWidget({
         />
       </div>
 
-      <div class="telemetry-grid">
-        <div class="telemetry-row">
-          <div class="telemetry-meta">
-            <span class="telemetry-label">CPU</span>
-            <span class="telemetry-value">
-              <span class="telemetry-metric">{cpuText}</span>
+      <div class="widget-card-body">
+        <div class="widget-clock">
+          <div class="clock-time" aria-label={time}>
+            <SplitFlapDigit slot={slots[0]!} slotIndex={0} />
+            <SplitFlapDigit slot={slots[1]!} slotIndex={1} />
+            <span class="clock-sep" aria-hidden="true">
+              :
             </span>
+            <SplitFlapDigit slot={slots[2]!} slotIndex={2} />
+            <SplitFlapDigit slot={slots[3]!} slotIndex={3} />
+            <span class="clock-sep" aria-hidden="true">
+              :
+            </span>
+            <SplitFlapDigit slot={slots[4]!} slotIndex={4} />
+            <SplitFlapDigit slot={slots[5]!} slotIndex={5} />
           </div>
-          <div
-            class="telemetry-bar"
-            role="progressbar"
-            aria-valuenow={cpuPercent ?? 0}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              class="telemetry-bar-fill telemetry-bar-cpu"
-              style={{ transform: `scaleX(${cpuScale})` }}
-            />
-          </div>
-        </div>
 
-        <div class="telemetry-row">
-          <div class="telemetry-meta">
-            <span class="telemetry-label">MEM</span>
-            <span class="telemetry-value">
-              <span class="telemetry-metric">{memText}</span>
-              <span class="telemetry-sub">
-                ({formatMemoryDetail(state?.memUsedMb, state?.memTotalMb)})
-              </span>
-            </span>
-          </div>
-          <div
-            class="telemetry-bar"
-            role="progressbar"
-            aria-valuenow={memPercent ?? 0}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              class="telemetry-bar-fill telemetry-bar-mem"
-              style={{ transform: `scaleX(${memScale})` }}
-            />
+          <div class="telemetry-grid">
+            <div class="telemetry-row">
+              <div class="telemetry-meta">
+                <span class="telemetry-label">CPU</span>
+                <span class="telemetry-value">
+                  <span class="telemetry-metric">{cpuText}</span>
+                </span>
+              </div>
+              <div
+                class="telemetry-bar"
+                role="progressbar"
+                aria-valuenow={cpuPercent ?? 0}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  class="telemetry-bar-fill telemetry-bar-cpu"
+                  style={{ transform: `scaleX(${cpuScale})` }}
+                />
+              </div>
+            </div>
+
+            <div class="telemetry-row">
+              <div class="telemetry-meta">
+                <span class="telemetry-label">MEM</span>
+                <span class="telemetry-value">
+                  <span class="telemetry-metric">{memText}</span>
+                  <span class="telemetry-sub">
+                    ({formatMemoryDetail(state?.memUsedMb, state?.memTotalMb)})
+                  </span>
+                </span>
+              </div>
+              <div
+                class="telemetry-bar"
+                role="progressbar"
+                aria-valuenow={memPercent ?? 0}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  class="telemetry-bar-fill telemetry-bar-mem"
+                  style={{ transform: `scaleX(${memScale})` }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

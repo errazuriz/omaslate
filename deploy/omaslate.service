@@ -5,7 +5,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
-WorkingDirectory="__OMASLATE_DIR__"
+WorkingDirectory=__OMASLATE_DIR__
 Environment=OMASLATE_HOST=127.0.0.1
 Environment=OMASLATE_PORT=__OMASLATE_PORT__
 Environment=PATH=%h/.local/share/mise/shims:%h/.local/share/omarchy/bin:%h/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin

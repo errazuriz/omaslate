@@ -3,13 +3,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks"
 import {
   resolveWidgetType,
   type ActionResult,
+  type CanvasState,
   type ConfigError,
   type DeckConfig,
   type WidgetConfig,
   type WidgetId,
 } from "../shared/types.ts";
 import { FaceSwitcher, useFacePreference } from "./face-switcher.tsx";
-import { TopBar, type TopBarDrawerItem } from "./top-bar.tsx";
+import {
+  TopBar,
+  type BoardViewMode,
+  type TopBarDrawerItem,
+} from "./top-bar.tsx";
 import { useBoardState } from "./use-board-state.ts";
 import {
   GenericWidgetDrawer,
@@ -18,8 +23,69 @@ import {
   resolveGridWidgets,
   resolveWidgetView,
 } from "./widget-registry.tsx";
+import {
+  CanvasView,
+  readCanvasAutoOpenMuted,
+} from "./widgets/canvas.tsx";
 
 const TABLET_BREAKPOINT_PX = 900;
+
+export interface CanvasFocusGateResult {
+  nextLastHandled: number | null;
+  shouldOpen: boolean;
+}
+
+/**
+ * Pure gating state transition for Agent Canvas auto-open.
+ * Baselines on the first non-undefined focusSeq so page reloads with an existing
+ * focusSeq NEVER unexpectedly open the drawer.
+ */
+export function evaluateCanvasFocusAutoOpen(
+  lastHandled: number | null,
+  focusSeq: number | undefined,
+  muted: boolean,
+): CanvasFocusGateResult {
+  if (focusSeq === undefined || !Number.isFinite(focusSeq)) {
+    return { nextLastHandled: lastHandled, shouldOpen: false };
+  }
+  if (lastHandled === null) {
+    return { nextLastHandled: focusSeq, shouldOpen: false };
+  }
+  if (focusSeq > lastHandled) {
+    return { nextLastHandled: focusSeq, shouldOpen: !muted };
+  }
+  if (focusSeq < lastHandled) {
+    // Re-baseline cleanly if Bridge restarted with a lower counter
+    return { nextLastHandled: focusSeq, shouldOpen: false };
+  }
+  return { nextLastHandled: lastHandled, shouldOpen: false };
+}
+
+export interface UseCanvasAutoOpenOptions {
+  focusSeq: number | undefined;
+  isMuted: () => boolean;
+  onAutoOpen: () => void;
+}
+
+export function useCanvasAutoOpen({
+  focusSeq,
+  isMuted,
+  onAutoOpen,
+}: UseCanvasAutoOpenOptions): void {
+  const lastHandledFocusSeqRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const res = evaluateCanvasFocusAutoOpen(
+      lastHandledFocusSeqRef.current,
+      focusSeq,
+      isMuted(),
+    );
+    lastHandledFocusSeqRef.current = res.nextLastHandled;
+    if (res.shouldOpen) {
+      onAutoOpen();
+    }
+  }, [focusSeq, isMuted, onAutoOpen]);
+}
 
 function useWakeLock(): void {
   useEffect(() => {
@@ -103,7 +169,7 @@ export function widgetGridStyle(widget: WidgetConfig): JSX.CSSProperties {
 }
 
 const BALANCED_3_ROW_TEMPLATE =
-  "minmax(0, 0.78fr) minmax(0, 1.24fr) minmax(0, 0.98fr)";
+  "auto minmax(0, 1.22fr) minmax(0, 0.98fr)";
 
 export function boardGridStyle(config: DeckConfig): JSX.CSSProperties {
   const gridWidgets = resolveGridWidgets(config);
@@ -173,8 +239,10 @@ export function App() {
     useBoardState();
   useWakeLock();
   const isCompact = useIsCompactViewport();
+  const [activeView, setActiveView] = useState<BoardViewMode>("board");
   const [activeTabId, setActiveTabId] = useState<WidgetId | null>(null);
   const [activeDrawerId, setActiveDrawerId] = useState<WidgetId | null>(null);
+  const [seenCanvasSeq, setSeenCanvasSeq] = useState<number>(0);
 
   const gridWidgets = useMemo(
     () => (state ? resolveGridWidgets(state.config) : []),
@@ -184,6 +252,53 @@ export function App() {
     () => (state ? resolveDrawerWidgets(state.config) : []),
     [state?.config],
   );
+
+  const canvasWidgetId = useMemo<WidgetId>(() => {
+    const configured = state?.config.widgets.find(
+      (w) => resolveWidgetType(w) === "canvas" && w.enabled !== false,
+    );
+    return configured?.id ?? "canvas";
+  }, [state?.config.widgets]);
+  const canvasState = state?.widgets[canvasWidgetId] as CanvasState | undefined;
+  const canvasContentSeq = canvasState?.contentSeq ?? 0;
+  const canvasUnread =
+    activeView !== "canvas" &&
+    canvasContentSeq > 0 &&
+    canvasContentSeq > seenCanvasSeq;
+
+  // Keep seen contentSeq synced while viewing Canvas so the TopBar unread dot clears.
+  useEffect(() => {
+    if (activeView === "canvas" && canvasContentSeq > seenCanvasSeq) {
+      setSeenCanvasSeq(canvasContentSeq);
+    }
+  }, [activeView, canvasContentSeq, seenCanvasSeq]);
+
+  const handleSelectView = useCallback(
+    (view: BoardViewMode) => {
+      if (view === "canvas" && canvasContentSeq > 0) {
+        setSeenCanvasSeq((prev) => Math.max(prev, canvasContentSeq));
+      }
+      setActiveView(view);
+    },
+    [canvasContentSeq],
+  );
+
+  const handleExitCanvas = useCallback(() => {
+    setActiveView("board");
+  }, []);
+
+  const handleAutoOpenCanvas = useCallback(() => {
+    if (canvasContentSeq > 0) {
+      setSeenCanvasSeq((prev) => Math.max(prev, canvasContentSeq));
+    }
+    setActiveView("canvas");
+  }, [canvasContentSeq]);
+
+  useCanvasAutoOpen({
+    focusSeq: canvasState?.focusSeq,
+    isMuted: readCanvasAutoOpenMuted,
+    onAutoOpen: handleAutoOpenCanvas,
+  });
 
   // Keep active phone tab synced when DeckConfig changes
   useEffect(() => {
@@ -306,12 +421,21 @@ export function App() {
       : null;
 
   return (
-    <div class="board-shell" data-face={face} data-compact={isCompact ? "true" : "false"} data-locked={state?.locked ? "true" : "false"}>
+    <div
+      class="board-shell"
+      data-face={face}
+      data-compact={isCompact ? "true" : "false"}
+      data-locked={state?.locked ? "true" : "false"}
+      data-view={activeView}
+    >
       <TopBar
         hyprland={state?.hyprland}
         locked={Boolean(state?.locked)}
         status={status}
         reconnectAttempt={reconnectAttempt}
+        activeView={activeView}
+        onSelectView={handleSelectView}
+        canvasUnread={canvasUnread}
         drawers={topBarDrawers}
         activeDrawerId={activeDrawerId}
         onToggleDrawer={handleToggleDrawer}
@@ -329,7 +453,9 @@ export function App() {
         </div>
       )}
 
-      <main class="board-main">
+      <main
+        class={`board-main ${activeView === "canvas" ? "board-main-canvas" : ""}`}
+      >
         {!state ? (
           <div class="board-loading">
             <div class="board-loading-title">Connecting to OmaSlate Bridge…</div>
@@ -337,6 +463,15 @@ export function App() {
               Waiting for Board State snapshot over WebSocket
             </div>
           </div>
+        ) : activeView === "canvas" ? (
+          <CanvasView
+            compact={isCompact}
+            locked={Boolean(state.locked)}
+            state={canvasState}
+            sendAction={getWidgetSendAction(canvasWidgetId)}
+            onExit={handleExitCanvas}
+            escapeDisabled={activeDrawerId !== null}
+          />
         ) : gridWidgets.length === 0 ? (
           <div class="board-loading">
             <div class="board-loading-title">No enabled widgets</div>
@@ -417,7 +552,7 @@ export function App() {
         )}
       </main>
 
-      {isCompact && gridWidgets.length > 0 && (
+      {isCompact && activeView === "board" && gridWidgets.length > 0 && (
         <nav class="bottom-tabs" aria-label="Widgets">
           {gridWidgets.map((widget) => {
             const isSelected = widget.id === selectedWidget?.id;

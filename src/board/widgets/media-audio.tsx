@@ -1,6 +1,12 @@
 import type { JSX } from "preact";
 import { memo } from "preact/compat";
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "preact/hooks";
 import type {
   MediaAudioState,
   MediaNowPlayingState,
@@ -37,6 +43,33 @@ const SEEK_PULSE_MS = 380;
 const SEEK_MOVE_CANCEL_PX = 16;
 const SEEK_CLICK_DEDUPE_MS = 750;
 const SEEK_POINTER_CLICK_MAX_DELAY_MS = 5000;
+const SCRUB_OPTIMISTIC_HOLD_MS = 1400;
+const SCRUB_KEYBOARD_STEP_SEC = 5;
+
+/**
+ * Pure helper mapping a horizontal pointer X coordinate onto `[0, durationSec]`
+ * relative to the scrubber track's bounding box. Returns `null` when dimensions
+ * or track duration are invalid.
+ */
+export function computeScrubSecondsFromPointer(
+  clientX: number,
+  rectLeft: number,
+  rectWidth: number,
+  durationSec: number,
+): number | null {
+  if (
+    !Number.isFinite(clientX) ||
+    !Number.isFinite(rectLeft) ||
+    !Number.isFinite(rectWidth) ||
+    rectWidth <= 0 ||
+    !Number.isFinite(durationSec) ||
+    durationSec <= 0
+  ) {
+    return null;
+  }
+  const ratio = Math.max(0, Math.min(1, (clientX - rectLeft) / rectWidth));
+  return ratio * durationSec;
+}
 
 export interface InterpolatedMediaProgress {
   elapsedSec: number;
@@ -358,19 +391,33 @@ function useHoldSeek(
 interface MediaProgressBarProps {
   media: MediaNowPlayingState;
   isPlaying: boolean;
+  locked?: boolean;
+  onSeekPosition?: (positionSeconds: number) => void;
 }
 
 /**
- * Isolated memoized leaf component owning the 1 Hz client-side progress tick so
- * `MediaAudioWidget` never re-renders every second. Uses GPU-composited
- * `transform: scaleX(...)` only and immediately clears its timer when paused/idle.
+ * Isolated memoized leaf component owning the 1 Hz client-side progress tick and
+ * touch/pointer scrubbing so `MediaAudioWidget` never re-renders every second.
+ * Uses GPU-composited `transform: scaleX(...)` only and immediately clears its
+ * timer when paused/idle.
  */
 export const MediaProgressBar = memo(function MediaProgressBar({
   media,
   isPlaying,
+  locked = false,
+  onSeekPosition,
 }: MediaProgressBarProps) {
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [scrubSec, setScrubSec] = useState<number | null>(null);
+  const [optimisticSeekSec, setOptimisticSeekSec] = useState<number | null>(
+    null,
+  );
+  const scrubberRef = useRef<HTMLDivElement | null>(null);
+  const activePointerIdRef = useRef<number | null>(null);
+  const scrubSecRef = useRef<number | null>(null);
+  const optimisticTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const trackKey = media.trackId ?? `${media.title}|${media.artist}`;
   const hasTiming =
     media.available &&
     typeof media.lengthUs === "number" &&
@@ -379,7 +426,38 @@ export const MediaProgressBar = memo(function MediaProgressBar({
     typeof media.positionUs === "number" &&
     Number.isFinite(media.positionUs);
 
-  const shouldTick = isPlaying && hasTiming;
+  const canSeek = Boolean(hasTiming && !locked && onSeekPosition);
+  const shouldTick = isPlaying && hasTiming && scrubSec === null;
+
+  const clearOptimisticHold = useCallback(() => {
+    if (optimisticTimerRef.current !== null) {
+      clearTimeout(optimisticTimerRef.current);
+      optimisticTimerRef.current = null;
+    }
+    setOptimisticSeekSec(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (optimisticTimerRef.current !== null) {
+        clearTimeout(optimisticTimerRef.current);
+        optimisticTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  // Reset active scrub if track changes or host locks
+  useEffect(() => {
+    activePointerIdRef.current = null;
+    scrubSecRef.current = null;
+    setScrubSec(null);
+    clearOptimisticHold();
+  }, [trackKey, locked, clearOptimisticHold]);
+
+  // Clear optimistic hold as soon as Bridge confirms a fresh position sample
+  useEffect(() => {
+    clearOptimisticHold();
+  }, [media.positionUs, media.sampledAtMs, clearOptimisticHold]);
 
   useEffect(() => {
     setNowMs(Date.now());
@@ -405,29 +483,159 @@ export const MediaProgressBar = memo(function MediaProgressBar({
     return null;
   }
 
-  const scaleX = Math.max(0, Math.min(1, progress.pct / 100));
-  const elapsedText = formatMediaDuration(progress.elapsedSec);
+  const commitSeekPosition = (targetSec: number) => {
+    if (!canSeek || !onSeekPosition) return;
+    const clamped = Math.max(0, Math.min(progress.durationSec, targetSec));
+    if (optimisticTimerRef.current !== null) {
+      clearTimeout(optimisticTimerRef.current);
+    }
+    setOptimisticSeekSec(clamped);
+    optimisticTimerRef.current = setTimeout(() => {
+      optimisticTimerRef.current = null;
+      setOptimisticSeekSec(null);
+    }, SCRUB_OPTIMISTIC_HOLD_MS);
+    onSeekPosition(clamped);
+  };
+
+  const updateScrubFromClientX = (clientX: number): number | null => {
+    const el = scrubberRef.current;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    const nextSec = computeScrubSecondsFromPointer(
+      clientX,
+      rect.left,
+      rect.width,
+      progress.durationSec,
+    );
+    if (nextSec !== null) {
+      scrubSecRef.current = nextSec;
+      setScrubSec(nextSec);
+    }
+    return nextSec;
+  };
+
+  const handlePointerDown = (e: JSX.TargetedPointerEvent<HTMLDivElement>) => {
+    if (!canSeek) return;
+    if (e.isPrimary === false) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault();
+    activePointerIdRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unsupported
+    }
+    updateScrubFromClientX(e.clientX);
+  };
+
+  const handlePointerMove = (e: JSX.TargetedPointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== e.pointerId) return;
+    e.preventDefault();
+    updateScrubFromClientX(e.clientX);
+  };
+
+  const handlePointerUp = (e: JSX.TargetedPointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== e.pointerId) return;
+    activePointerIdRef.current = null;
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore
+    }
+    const finalSec = updateScrubFromClientX(e.clientX) ?? scrubSecRef.current;
+    scrubSecRef.current = null;
+    setScrubSec(null);
+    if (finalSec !== null) {
+      commitSeekPosition(finalSec);
+    }
+  };
+
+  const handlePointerCancel = (e: JSX.TargetedPointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== e.pointerId) return;
+    activePointerIdRef.current = null;
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore
+    }
+    scrubSecRef.current = null;
+    setScrubSec(null);
+  };
+
+  const handleKeyDown = (e: JSX.TargetedKeyboardEvent<HTMLDivElement>) => {
+    if (!canSeek) return;
+    const baseSec = optimisticSeekSec ?? progress.elapsedSec;
+    let nextSec: number | null = null;
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      nextSec = Math.max(0, baseSec - SCRUB_KEYBOARD_STEP_SEC);
+    } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      nextSec = Math.min(progress.durationSec, baseSec + SCRUB_KEYBOARD_STEP_SEC);
+    } else if (e.key === "Home") {
+      nextSec = 0;
+    } else if (e.key === "End") {
+      nextSec = progress.durationSec;
+    }
+    if (nextSec !== null) {
+      e.preventDefault();
+      commitSeekPosition(nextSec);
+    }
+  };
+
+  const isScrubbing = scrubSec !== null;
+  const displayElapsedSec =
+    scrubSec !== null
+      ? scrubSec
+      : optimisticSeekSec !== null
+        ? optimisticSeekSec
+        : progress.elapsedSec;
+  const scaleX = Math.max(
+    0,
+    Math.min(1, progress.durationSec > 0 ? displayElapsedSec / progress.durationSec : 0),
+  );
+  const elapsedText = formatMediaDuration(displayElapsedSec);
   const durationText = formatMediaDuration(progress.durationSec);
-  const trackKey = media.trackId ?? `${media.title}|${media.artist}`;
+  const instantFill = isScrubbing || optimisticSeekSec !== null;
 
   return (
     <div
-      class="media-progress"
-      role="progressbar"
-      aria-label="Track playback progress"
-      aria-valuemin={0}
-      aria-valuemax={Math.round(progress.durationSec)}
-      aria-valuenow={Math.round(progress.elapsedSec)}
-      aria-valuetext={`${elapsedText} of ${durationText}`}
+      class={`media-progress ${canSeek ? "media-progress-interactive" : ""} ${isScrubbing ? "media-progress-scrubbing" : ""} ${locked ? "media-control-locked" : ""}`}
     >
-      <div class="media-progress-track">
-        <div
-          key={trackKey}
-          class={`media-progress-fill ${isPlaying ? "media-progress-fill-playing" : ""}`}
-          style={{ transform: `scaleX(${scaleX})` }}
-        />
+      <div
+        ref={scrubberRef}
+        class="media-progress-scrubber"
+        role="slider"
+        tabIndex={canSeek ? 0 : -1}
+        aria-label="Track playback progress"
+        aria-valuemin={0}
+        aria-valuemax={Math.round(progress.durationSec)}
+        aria-valuenow={Math.round(displayElapsedSec)}
+        aria-valuetext={`${elapsedText} of ${durationText}`}
+        aria-disabled={!canSeek}
+        title={locked ? "Track progress (Host locked)" : "Tap or drag to seek"}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onKeyDown={handleKeyDown}
+      >
+        <div class="media-progress-track">
+          <div
+            key={trackKey}
+            class={`media-progress-fill ${isPlaying ? "media-progress-fill-playing" : ""} ${instantFill ? "media-progress-fill-instant" : ""}`}
+            style={{ transform: `scaleX(${scaleX})` }}
+          />
+        </div>
+        {canSeek && (
+          <span
+            class={`media-progress-thumb ${isPlaying ? "media-progress-thumb-playing" : ""}`}
+            style={{ left: `${scaleX * 100}%` }}
+            aria-hidden="true"
+          />
+        )}
       </div>
-      <span class="media-progress-time">
+      <span
+        class={`media-progress-time ${isScrubbing ? "media-progress-time-scrubbing" : ""}`}
+      >
         {elapsedText} / {durationText}
       </span>
     </div>
@@ -435,6 +643,7 @@ export const MediaProgressBar = memo(function MediaProgressBar({
 });
 
 export const MediaAudioWidget = memo(function MediaAudioWidget({
+  config,
   state,
   locked,
   sendAction,
@@ -1081,6 +1290,13 @@ export const MediaAudioWidget = memo(function MediaAudioWidget({
       void sendAction("seek", { deltaSeconds: 10 });
     },
   );
+  const handleSeekPosition = useCallback(
+    (positionSeconds: number) => {
+      void sendAction("setPosition", { positionSeconds });
+    },
+    [sendAction],
+  );
+
   const muteTap = useInstantTap(handleToggleMute);
   const volDownTap = useInstantTap(() => {
     clearSliderDraft();
@@ -1146,98 +1362,104 @@ export const MediaAudioWidget = memo(function MediaAudioWidget({
       : "No media playing";
 
   return (
-    <div class={`widget-media-audio ${locked ? "media-audio-locked" : ""}`}>
-      {/* Section 1: Album Cover Art + Now Playing + Transport + Zero-Poll Progress */}
-      <div class="media-now-playing">
-        {activeCoverUrl && (
-          <img
-            class="media-ambient-backdrop"
-            src={activeCoverUrl}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
+    <div class="widget-media-audio-shell">
+      <div class="widget-card-header media-card-header">
+        <span class="widget-card-title">
+          {config?.title ?? config?.id ?? "Media & Audio"}
+        </span>
+        <div class="media-status-row">
+          <SplitFlapCard
+            className="media-status-badge"
+            toneClass={statusClass}
+            dotClass="media-status-dot"
+            value={statusUpper}
           />
-        )}
+          {media.available &&
+            media.player &&
+            (hasMultiplePlayers ? (
+              <button
+                type="button"
+                class={`media-player-pill ${locked ? "media-control-locked" : ""}`}
+                aria-label="Switch active media player"
+                title={
+                  locked
+                    ? `${media.player} (Host locked)`
+                    : `Switch active player (${media.players!.join(", ")})`
+                }
+                {...switchPlayerTap}
+              >
+                <span class="media-player-pill-label">{media.player}</span>
+                <span class="media-player-pill-icon" aria-hidden="true">
+                  ↻
+                </span>
+              </button>
+            ) : (
+              <span class="media-player-name">{media.player}</span>
+            ))}
+        </div>
+      </div>
 
-        <div class="media-now-playing-main">
-          <button
-            type="button"
-            class={`media-cover-wrap ${!media.available ? "media-cover-idle" : ""} ${locked ? "media-control-locked" : ""}`}
-            aria-label={coverAriaLabel}
-            aria-pressed={isPlaying}
-            title={coverTitle}
-            {...coverTap}
-          >
-            {activeCoverUrl ? (
+      <div class="widget-card-body">
+        <div class={`widget-media-audio ${locked ? "media-audio-locked" : ""}`}>
+          {/* Section 1: Album Cover Art + Now Playing + Transport + Interactive Scrubber */}
+          <div class="media-now-playing">
+            {activeCoverUrl && (
               <img
-                class="media-cover-img"
+                class="media-ambient-backdrop"
                 src={activeCoverUrl}
                 alt=""
+                aria-hidden="true"
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                onError={() => {
-                  if (activeCoverUrl === artUrl) {
-                    loadedArtUrlRef.current = null;
-                    setLoadedArtUrl(null);
-                  }
-                }}
               />
-            ) : (
-              <div class="media-cover-placeholder">
-                <BoardIcon name="music" size={26} class="media-cover-icon" />
-              </div>
             )}
-            {media.available && !isPlaying && (
-              <span class="media-cover-play-badge" aria-hidden="true">
-                <BoardIcon name="play" size={14} />
-              </span>
-            )}
-          </button>
 
-          <div class="media-track-right">
-            <div class="media-track-info">
-              <div class="media-status-row">
-                <SplitFlapCard
-                  className="media-status-badge"
-                  toneClass={statusClass}
-                  dotClass="media-status-dot"
-                  value={statusUpper}
-                />
-                {media.available &&
-                  media.player &&
-                  (hasMultiplePlayers ? (
-                    <button
-                      type="button"
-                      class={`media-player-pill ${locked ? "media-control-locked" : ""}`}
-                      aria-label="Switch active media player"
-                      title={
-                        locked
-                          ? `${media.player} (Host locked)`
-                          : `Switch active player (${media.players!.join(", ")})`
-                      }
-                      {...switchPlayerTap}
-                    >
-                      <span class="media-player-pill-label">
-                        {media.player}
-                      </span>
-                      <span class="media-player-pill-icon" aria-hidden="true">
-                        ↻
-                      </span>
-                    </button>
-                  ) : (
-                    <span class="media-player-name">{media.player}</span>
-                  ))}
-              </div>
-              <div
-                class={`media-track-title ${!media.available ? "media-track-title-idle" : ""}`}
-                title={trackTitle}
+            <div class="media-now-playing-main">
+              <button
+                type="button"
+                class={`media-cover-wrap ${!media.available ? "media-cover-idle" : ""} ${locked ? "media-control-locked" : ""}`}
+                aria-label={coverAriaLabel}
+                aria-pressed={isPlaying}
+                title={coverTitle}
+                {...coverTap}
               >
-                {trackTitle}
-              </div>
-              <div class="media-track-artist" title={trackArtist}>
+                {activeCoverUrl ? (
+                  <img
+                    class="media-cover-img"
+                    src={activeCoverUrl}
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => {
+                      if (activeCoverUrl === artUrl) {
+                        loadedArtUrlRef.current = null;
+                        setLoadedArtUrl(null);
+                      }
+                    }}
+                  />
+                ) : (
+                  <div class="media-cover-placeholder">
+                    <BoardIcon name="music" size={26} class="media-cover-icon" />
+                  </div>
+                )}
+                {media.available && !isPlaying && (
+                  <span class="media-cover-play-badge" aria-hidden="true">
+                    <BoardIcon name="play" size={14} />
+                  </span>
+                )}
+              </button>
+
+              <div class="media-track-right">
+                <div class="media-track-info">
+                  <div
+                    class={`media-track-title ${!media.available ? "media-track-title-idle" : ""}`}
+                    title={trackTitle}
+                  >
+                    {trackTitle}
+                  </div>
+                  <div class="media-track-artist" title={trackArtist}>
                 {trackArtist}
               </div>
             </div>
@@ -1303,7 +1525,12 @@ export const MediaAudioWidget = memo(function MediaAudioWidget({
           </div>
         </div>
 
-        <MediaProgressBar media={media} isPlaying={isPlaying} />
+        <MediaProgressBar
+          media={media}
+          isPlaying={isPlaying}
+          locked={locked}
+          onSeekPosition={handleSeekPosition}
+        />
       </div>
 
       {/* Section 2 & 3: Output Audio Volume + Visual Mic Mute */}
@@ -1409,6 +1636,8 @@ export const MediaAudioWidget = memo(function MediaAudioWidget({
           </span>
           <span class="media-mic-hint">{micSubLabel}</span>
         </button>
+      </div>
+        </div>
       </div>
     </div>
   );

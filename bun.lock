@@ -5,6 +5,8 @@
     "": {
       "name": "omaslate",
       "dependencies": {
+        "@zombie-mermaid/svg-renderer": "^5.18.0",
+        "elkjs": "^0.12.2",
         "preact": "^10.26.4",
       },
       "devDependencies": {
@@ -24,7 +26,17 @@
 
     "@types/node": ["@types/node@26.6.11", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ=="],
 
+    "@zombie-mermaid/core": ["@zombie-mermaid/core@5.18.0", "", {}, "sha512-dEQ0CiauRRtDK1kgwTXGwMNMIPWWapSxitfeyg/gUIZyd/vPuAviJgUjo3nHpeEJNqG6PyySrIgfGVAAKX5h/g=="],
+
+    "@zombie-mermaid/mermaid-parser": ["@zombie-mermaid/mermaid-parser@5.18.0", "", { "dependencies": { "@zombie-mermaid/core": "5.18.0" } }, "sha512-u46KPniFHu9xNorTovGJgh1ueptOJ4XBhkSdTa9OlYaSP2HyDK8DZjaXtQ8pX1BbaF3lVFdIvwLEW8LlPJtrCw=="],
+
+    "@zombie-mermaid/svg-renderer": ["@zombie-mermaid/svg-renderer@5.18.0", "", { "dependencies": { "@zombie-mermaid/core": "5.18.0", "@zombie-mermaid/mermaid-parser": "5.18.0", "entities": "^7.0.1" }, "peerDependencies": { "elkjs": "^0.11.0 || ^0.12.0" }, "optionalPeers": ["elkjs"] }, "sha512-UKQcHPEvsDt46p/4gVYb1H7ql9ktRuM84I/R7h0ybOtFtUtHSvFak0N4xfj1O0JwbgtvYdRzIaWPkE+3pOCJPw=="],
+
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+
+    "elkjs": ["elkjs@0.12.2", "", {}, "sha512-YC42gyUwsOeKWB/EVTr1abEnNhDEoz+qeLshCBufNW0qrJPcxk+/s1lih4Sbke4BOgjficJGvJ2D9jL/QTC/ew=="],
+
+    "entities": ["entities@7.0.1", "", {}, "sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA=="],
 
     "preact": ["preact@10.29.8", "", { "peerDependencies": { "preact-render-to-string": ">=5" }, "optionalPeers": ["preact-render-to-string"] }, "sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q=="],
 

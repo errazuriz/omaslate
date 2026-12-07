@@ -4,9 +4,10 @@ Companion **Board** & **Macropad** PWA for Omarchy / Hyprland (Bun/TypeScript **
 
 ## Repo Map
 
-- `src/shared/types.ts` — Shared WebSocket protocol, `DeckConfig`, widget state types, and `ActionResult` contracts.
-- `src/bridge/` — Host daemon: `server.ts` (HTTP/WS hub + idle suspension), `action-executor.ts` (`hyprlock` guard + Hyprland Socket1 IPC), `deck-config.ts` / `snippets-config.ts` (live YAML hot-reload), `paste-engine.ts`, `widget-factories.ts` (central provider registry), and `widgets/*.ts`.
-- `src/board/` — Preact PWA: `app.tsx`, `use-board-state.ts` (WS reconnect + wake watchdog), `widget-registry.tsx` (central view/drawer registry), `split-flap.tsx`, `tactile.ts`, `icons.tsx`, `styles.css`, `faces/{airport,omarchy}.css`, and `widgets/*.tsx`.
+- `src/shared/` — `types.ts` (WebSocket protocol, `DeckConfig`, widget state types, `ActionResult`) and `canvas-protocol.ts` (Unix-socket Agent Canvas wire contract).
+- `src/bridge/` — Host daemon: `server.ts` (HTTP/WS hub + idle suspension + read-only `/api/canvas/:boardId/:pageId.svg`), `action-executor.ts` (`hyprlock` guard + Hyprland Socket1 IPC), `deck-config.ts` / `snippets-config.ts` (live YAML hot-reload), `paste-engine.ts`, `canvas/` (`sanitizer.ts`, `compiler.ts`, `store.ts`, `socket-server.ts`), `widget-factories.ts` (central provider registry), and `widgets/*.ts`.
+- `src/board/` — Preact PWA: `app.tsx`, `use-board-state.ts` (WS reconnect + wake watchdog), `widget-registry.tsx` (central view/drawer registry), `canvas-pan-zoom.ts`, `split-flap.tsx`, `tactile.ts`, `icons.tsx`, `styles.css`, `faces/{airport,omarchy}.css`, and `widgets/*.tsx`.
+- `scripts/` — `build.ts`, `install-service.sh`, `omaslate-snippets.ts`, and `omaslate-canvas.ts` (dual-mode MCP stdio / CLI Agent Canvas binary).
 - `tests/` — Fast Bun unit & integration tests (keep total suite `< 1s`; never send live desktop keystrokes or touch user configs).
 - `config.example.yaml` / `snippets.example.yaml` — Default public seed presets (user runtime configs live under `~/.config/omaslate/`).
 
@@ -35,6 +36,14 @@ Agent-first recipe for adding a new **Widget Type** (zero-scatter 2-entry regist
 ### Domain Docs
 
 Single-context (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/agents/domain.md`.
+
+### Local Issue Tracker & Spec-Driven Workflow
+
+Local feature specs and numbered TDD tickets live in gitignored `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.
+
+### Agent Canvas Skill
+
+Usage rules, MCP `2025-11-25` / CLI setup snippets, quick-reply `choices`, and diagram grammar for pushing vector diagrams to OmaSlate's first-class `BOARD | CANVAS` iPad view. See `docs/agents/canvas-skill.md`.
 
 ### Brand & Icon System
 

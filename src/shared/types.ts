@@ -335,6 +335,83 @@ export interface SuperwhisperState {
   error?: string | null;
 }
 
+export type CanvasFormat = "mermaid" | "d2" | "svg";
+
+export interface CanvasChoice {
+  id: string;
+  label: string;
+  value?: string;
+}
+
+export interface CanvasFeedback {
+  choiceId: string;
+  label: string;
+  text: string;
+  autoEnter: boolean;
+  sentAt: string;
+}
+
+export interface CanvasCue {
+  seq: number;
+  boardId: string;
+  pageId: string;
+  ids?: string[];
+  caption?: string;
+  highlight?: boolean;
+  zoom?: "fit" | "ids";
+  choices?: CanvasChoice[];
+  durationMs: number;
+  issuedAt: string;
+}
+
+export interface CanvasBoardSummary {
+  id: string;
+  title: string;
+  pageCount: number;
+  activePageId: string;
+  rev: number;
+  updatedAt: string;
+}
+
+export interface CanvasPageSummary {
+  id: string;
+  title?: string;
+  format: CanvasFormat;
+  rev: number;
+  updatedAt: string;
+}
+
+export interface CanvasPageView {
+  id: string;
+  title?: string;
+  format: CanvasFormat;
+  width: number;
+  height: number;
+  rev: number;
+  updatedAt: string;
+  /** Inline sanitized SVG when <= 32 KB; omitted for larger SVGs (fetch svgUrl). */
+  inlineSvg?: string;
+  /** Read-only Bridge SVG endpoint: /api/canvas/<boardId>/<pageId>.svg?rev=<rev> */
+  svgUrl: string;
+  choices?: CanvasChoice[];
+  lastFeedback?: CanvasFeedback | null;
+}
+
+export interface CanvasState {
+  available: boolean;
+  boards: CanvasBoardSummary[];
+  activeBoardId: string | null;
+  activePageId: string | null;
+  activeBoardPages: CanvasPageSummary[];
+  activePage: CanvasPageView | null;
+  /** Monotonic counter incremented only when an agent explicitly requests focus. */
+  focusSeq: number;
+  /** Monotonic counter incremented on any content change (drives TopBar unread indicator). */
+  contentSeq: number;
+  cue: CanvasCue | null;
+  d2Available: boolean;
+}
+
 export interface BoardState {
   config: DeckConfig;
   configError: ConfigError | null;

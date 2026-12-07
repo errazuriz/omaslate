@@ -792,7 +792,8 @@ export class MediaAudioProvider implements WidgetProvider<MediaAudioState> {
       action === "playPause" ||
       action === "next" ||
       action === "previous" ||
-      action === "seek"
+      action === "seek" ||
+      action === "setPosition"
     ) {
       return this.executeMediaTransportAction(action, payload);
     }
@@ -895,7 +896,7 @@ export class MediaAudioProvider implements WidgetProvider<MediaAudioState> {
   }
 
   private async executeMediaTransportAction(
-    action: "playPause" | "next" | "previous" | "seek",
+    action: "playPause" | "next" | "previous" | "seek" | "setPosition",
     payload?: unknown,
   ): Promise<ActionResult> {
     const targetPlayer = this.getTargetPlayer();
@@ -925,6 +926,28 @@ export class MediaAudioProvider implements WidgetProvider<MediaAudioState> {
         const abs = Math.abs(clamped);
         const posArg = clamped > 0 ? `${abs}+` : `${abs}-`;
         cmd = buildPlayerctlCmd(targetPlayer, "position", posArg);
+        break;
+      }
+      case "setPosition": {
+        const raw = isPlainObject(payload) ? payload.positionSeconds : payload;
+        if (typeof raw !== "number" || !Number.isFinite(raw) || raw < 0) {
+          return {
+            ok: false,
+            code: "invalid_action",
+            message:
+              'media-audio "setPosition" requires a non-negative finite numeric positionSeconds',
+          };
+        }
+        const lengthUs = this.state.media.lengthUs;
+        const maxSeconds =
+          typeof lengthUs === "number" &&
+          Number.isFinite(lengthUs) &&
+          lengthUs > 0
+            ? lengthUs / 1_000_000
+            : 86_400;
+        const clamped = Math.max(0, Math.min(maxSeconds, raw));
+        const rounded = Math.round(clamped * 100) / 100;
+        cmd = buildPlayerctlCmd(targetPlayer, "position", String(rounded));
         break;
       }
     }

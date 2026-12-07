@@ -320,8 +320,7 @@ widgets:
     };
     expect(boardGridStyle(defaultBalancedMultiInstance)).toEqual({
       gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
-      gridTemplateRows:
-        "minmax(0, 0.78fr) minmax(0, 1.24fr) minmax(0, 0.98fr)",
+      gridTemplateRows: "auto minmax(0, 1.22fr) minmax(0, 0.98fr)",
       gap: "12px",
     });
 
@@ -415,7 +414,7 @@ widgets:
 });
 
 describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch drawers", () => {
-  test("WIDGET_DEFINITIONS registers all 7 built-in widget types and derives WIDGET_REGISTRY", () => {
+  test("WIDGET_DEFINITIONS registers all 8 built-in widget types and derives WIDGET_REGISTRY", () => {
     const types = Object.keys(WIDGET_DEFINITIONS);
     expect(types).toEqual([
       "system-clock",
@@ -424,6 +423,7 @@ describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch draw
       "t3-live",
       "numpad",
       "snippets",
+      "canvas",
       "superwhisper",
     ]);
 
@@ -439,12 +439,14 @@ describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch draw
     expect(resolveWidgetDefinition("unknown-widget")).toBeUndefined();
   });
 
-  test("isSelfHeaderedWidget resolves t3-live by widget type including custom instance IDs", () => {
+  test("isSelfHeaderedWidget resolves self-headered widget types including custom instance IDs", () => {
     expect(isSelfHeaderedWidget("t3-live")).toBe(true);
     expect(isSelfHeaderedWidget({ id: "t3-live" })).toBe(true);
     expect(isSelfHeaderedWidget({ id: "t3-secondary", type: "t3-live" })).toBe(true);
-    expect(isSelfHeaderedWidget({ id: "system-clock" })).toBe(false);
-    expect(isSelfHeaderedWidget({ id: "clock-utc", type: "system-clock" })).toBe(false);
+    expect(isSelfHeaderedWidget({ id: "clock-utc", type: "system-clock" })).toBe(true);
+    expect(isSelfHeaderedWidget({ id: "media-secondary", type: "media-audio" })).toBe(true);
+    expect(isSelfHeaderedWidget({ id: "macropad" })).toBe(false);
+    expect(isSelfHeaderedWidget({ id: "pad-aux", type: "macropad" })).toBe(false);
     expect(isSelfHeaderedWidget("nonexistent")).toBe(false);
   });
 
@@ -473,7 +475,11 @@ describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch draw
       "snippets",
       "superwhisper",
     ]);
-    expect(drawers.map((d) => d.drawer.pillLabel)).toEqual(["123", "TXT", "SW"]);
+    expect(drawers.map((d) => d.drawer.pillLabel)).toEqual([
+      "123",
+      "TXT",
+      "SW",
+    ]);
     expect(drawers.map((d) => d.drawer.order)).toEqual([10, 20, 30]);
     expect(drawers.map((d) => d.drawer.size)).toEqual([
       "full-right",
@@ -483,6 +489,9 @@ describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch draw
     expect(drawers.every((d) => typeof d.drawer.DrawerComponent === "function")).toBe(
       true,
     );
+
+    // Canvas is a first-class view mode, NOT a built-in drawer
+    expect(WIDGET_DEFINITIONS["canvas"]?.drawer).toBeUndefined();
 
     // Superwhisper pill exposes live classes, tooltip, and LED indicator
     const swDrawer = drawers[2]!.drawer;
@@ -558,7 +567,9 @@ describe("Widget Modularity 02 — Declarative manifests & dynamic on-touch draw
     };
 
     expect(resolveGridWidgets(config).map((w) => w.id)).toEqual(["system-clock"]);
-    expect(resolveDrawerWidgets(config).map((d) => d.id)).toEqual(["superwhisper"]);
+    expect(resolveDrawerWidgets(config).map((d) => d.id)).toEqual([
+      "superwhisper",
+    ]);
   });
 
   test("setting surface: 'drawer' on any grid widget removes it from grid and adds it to drawers", () => {

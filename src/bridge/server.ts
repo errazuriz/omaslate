@@ -1,6 +1,7 @@
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { extname, normalize, resolve, sep } from "node:path";
 import type { Server, ServerWebSocket } from "bun";
+import { isValidCanvasSlug } from "../shared/canvas-protocol.ts";
 import {
   DEFAULT_DARK_THEME,
   DEFAULT_HYPRLAND_STATE,
@@ -40,6 +41,10 @@ export interface BridgeServerOptions {
   idleGraceMs?: number;
   onClientActivityChange?: (active: boolean) => void;
   allowedHosts?: string[];
+  getCanvasSvg?: (
+    boardId: string,
+    pageId: string,
+  ) => { svg: string; rev: number } | null;
 }
 
 export interface BridgeServerInfo {
@@ -248,6 +253,7 @@ export class BridgeServer {
   private readonly idleGraceMs: number;
   private readonly onClientActivityChange?: (active: boolean) => void;
   private readonly allowedHosts: string[];
+  private readonly getCanvasSvg?: BridgeServerOptions["getCanvasSvg"];
 
   private server: Server<undefined> | null = null;
   private state: BoardState;
@@ -267,6 +273,7 @@ export class BridgeServer {
         ? Math.round(options.idleGraceMs)
         : DEFAULT_IDLE_GRACE_MS;
     this.onClientActivityChange = options.onClientActivityChange;
+    this.getCanvasSvg = options.getCanvasSvg;
     this.allowedHosts = [
       ...parseAllowedHostsEnv(process.env.OMASLATE_ALLOWED_HOSTS),
       ...(options.allowedHosts ?? []),
@@ -390,6 +397,10 @@ export class BridgeServer {
           );
         }
 
+        if (url.pathname.startsWith("/api/canvas/")) {
+          return self.serveCanvasSvg(url.pathname);
+        }
+
         return self.serveStatic(url.pathname);
       },
       websocket: {
@@ -452,6 +463,10 @@ export class BridgeServer {
       this.server.stop(true);
       this.server = null;
     }
+  }
+
+  public getClientCount(): number {
+    return this.clients.size;
   }
 
   public getState(): BoardState {
@@ -892,6 +907,70 @@ export class BridgeServer {
         this.scheduleIdleSuspend();
       }
     }
+  }
+
+  private serveCanvasSvg(pathname: string): Response {
+    const match = /^\/api\/canvas\/([^/]+)\/([^/]+)\.svg$/.exec(pathname);
+    if (!match) {
+      return new Response("Not Found", {
+        status: 404,
+        headers: { "X-Content-Type-Options": "nosniff" },
+      });
+    }
+
+    let boardId: string;
+    let pageId: string;
+    try {
+      boardId = decodeURIComponent(match[1]!);
+      pageId = decodeURIComponent(match[2]!);
+    } catch {
+      return new Response("Not Found", {
+        status: 404,
+        headers: { "X-Content-Type-Options": "nosniff" },
+      });
+    }
+
+    if (!isValidCanvasSlug(boardId) || !isValidCanvasSlug(pageId)) {
+      return new Response("Not Found", {
+        status: 404,
+        headers: { "X-Content-Type-Options": "nosniff" },
+      });
+    }
+
+    let found = this.getCanvasSvg?.(boardId, pageId) ?? null;
+    if (!found) {
+      for (const entry of this.activeProviders.values()) {
+        if (entry.type !== "canvas") continue;
+        const candidate = entry.provider as WidgetProvider & {
+          getPageSvg?: (
+            bId: string,
+            pId: string,
+          ) => { svg: string; rev: number } | null;
+        };
+        if (typeof candidate.getPageSvg === "function") {
+          found = candidate.getPageSvg(boardId, pageId);
+          if (found) break;
+        }
+      }
+    }
+
+    if (!found) {
+      return new Response("Not Found", {
+        status: 404,
+        headers: { "X-Content-Type-Options": "nosniff" },
+      });
+    }
+
+    return new Response(found.svg, {
+      status: 200,
+      headers: {
+        "Content-Type": "image/svg+xml; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy":
+          "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+      },
+    });
   }
 
   private serveStatic(pathname: string): Response {

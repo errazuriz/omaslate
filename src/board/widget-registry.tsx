@@ -12,6 +12,7 @@ import {
   type WidgetType,
 } from "../shared/types.ts";
 import { BoardIcon } from "./icons.tsx";
+import { CanvasWidget } from "./widgets/canvas.tsx";
 import { MacropadWidget } from "./widgets/macropad.tsx";
 import { MediaAudioWidget } from "./widgets/media-audio.tsx";
 import { NumpadDrawer, NumpadWidget } from "./widgets/numpad.tsx";
@@ -148,10 +149,12 @@ export const WIDGET_DEFINITIONS: Record<WidgetType, BoardWidgetDefinition<any>> 
     "system-clock": {
       type: "system-clock",
       View: SystemClockWidget,
+      selfHeadered: true,
     },
     "media-audio": {
       type: "media-audio",
       View: MediaAudioWidget,
+      selfHeadered: true,
     },
     macropad: {
       type: "macropad",
@@ -197,6 +200,10 @@ export const WIDGET_DEFINITIONS: Record<WidgetType, BoardWidgetDefinition<any>> 
           open ? "Close Snippets" : "Open Prompt Snippets",
         DrawerComponent: SnippetsDrawerAdapter,
       },
+    },
+    canvas: {
+      type: "canvas",
+      View: CanvasWidget,
     },
     superwhisper: {
       type: "superwhisper",
@@ -417,18 +424,19 @@ export function GenericWidgetDrawer({
   if (!open) return null;
 
   const prefix = drawer.size === "two-row-right" ? "sw" : "numpad";
+  const isFullscreen = compact;
   const View = resolveWidgetView(config);
   const title = config.title ?? drawer.title ?? config.id;
   const badge = drawer.badge ?? drawer.pillLabel;
 
   return (
     <aside
-      class={`${prefix}-drawer ${compact ? `${prefix}-drawer-fullscreen` : `${prefix}-drawer-side`} widget-drawer`}
+      class={`${prefix}-drawer ${isFullscreen ? `${prefix}-drawer-fullscreen` : `${prefix}-drawer-side`} widget-drawer`}
       data-widget-id={config.id}
       data-widget-type={resolveWidgetType(config)}
       role="dialog"
       aria-label={title}
-      aria-modal={compact}
+      aria-modal={isFullscreen}
     >
       <div class={`${prefix}-drawer-header`}>
         <div class={`${prefix}-drawer-title-group`}>

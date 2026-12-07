@@ -14,6 +14,8 @@ import type { ConnectionStatus, SendActionFn } from "./use-board-state.ts";
 const LONG_PRESS_MS = 400;
 const MOVE_CANCEL_PX = 14;
 
+export type BoardViewMode = "board" | "canvas";
+
 export interface TopBarDrawerItem {
   id: WidgetId;
   label: string;
@@ -29,6 +31,9 @@ export interface TopBarProps {
   locked: boolean;
   status: ConnectionStatus;
   reconnectAttempt: number;
+  activeView?: BoardViewMode;
+  onSelectView?: (view: BoardViewMode) => void;
+  canvasUnread?: boolean;
   drawers?: readonly TopBarDrawerItem[];
   activeDrawerId?: WidgetId | null;
   onToggleDrawer?: (id: WidgetId) => void;
@@ -199,6 +204,9 @@ export const TopBar = memo(function TopBar({
   locked,
   status,
   reconnectAttempt,
+  activeView = "board",
+  onSelectView,
+  canvasUnread = false,
   drawers,
   activeDrawerId = null,
   onToggleDrawer,
@@ -284,23 +292,69 @@ export const TopBar = memo(function TopBar({
   );
   const hasDrawers = Boolean(onToggleDrawer && drawers && drawers.length > 0);
   const showQuietLed = status === "connected" && !locked;
+  const hasWorkspaces = Boolean(
+    hyprland?.available && hyprland.workspaces.length > 0,
+  );
+  const showCanvasUnread = Boolean(canvasUnread) && activeView !== "canvas";
+  const boardViewTap = getDrawerTapHandlers("view:board", () =>
+    onSelectView?.("board"),
+  );
+  const canvasViewTap = getDrawerTapHandlers("view:canvas", () =>
+    onSelectView?.("canvas"),
+  );
 
   return (
     <>
       <header class="top-bar">
         <div class="top-bar-left">
-          <div
-            class="brand-badge"
-            role="img"
-            title="OmaSlate"
-            aria-label="OmaSlate"
-          >
-            <img src="/icon.svg" alt="" class="brand-icon" />
+          <div class="mode-switcher" role="tablist" aria-label="View mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === "board"}
+              class={`mode-tab ${activeView === "board" ? "mode-tab-active" : ""}`}
+              title="Switch to OmaSlate Board"
+              onPointerDown={boardViewTap.onPointerDown}
+              onClick={boardViewTap.onClick}
+            >
+              BOARD
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === "canvas"}
+              class={[
+                "mode-tab",
+                activeView === "canvas" ? "mode-tab-active" : "",
+                showCanvasUnread ? "mode-tab-unread" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              title={
+                showCanvasUnread
+                  ? "Switch to Agent Canvas (new diagram)"
+                  : "Switch to Agent Canvas"
+              }
+              onPointerDown={canvasViewTap.onPointerDown}
+              onClick={canvasViewTap.onClick}
+            >
+              <span class="mode-tab-label">CANVAS</span>
+              {showCanvasUnread && (
+                <span class="mode-tab-unread-dot" aria-hidden="true" />
+              )}
+            </button>
           </div>
 
-          {hyprland?.available && hyprland.workspaces.length > 0 && (
+          {hasWorkspaces && (
+            <span
+              class="top-bar-divider mode-switcher-divider"
+              aria-hidden="true"
+            />
+          )}
+
+          {hasWorkspaces && (
             <nav class="workspace-strip" aria-label="Workspaces">
-              {hyprland.workspaces.map((ws) => {
+              {hyprland!.workspaces.map((ws) => {
                 const isActive =
                   optimisticActiveWs !== null
                     ? ws.id === optimisticActiveWs ||

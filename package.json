@@ -1,6 +1,6 @@
 {
   "name": "omaslate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Always-on companion Board PWA and Macropad for Omarchy / Hyprland",
   "license": "MIT",
   "keywords": [
@@ -26,9 +26,12 @@
     "typecheck": "tsc --noEmit",
     "bench:latency": "bun run scripts/bench-latency.ts",
     "snippets": "bun run scripts/omaslate-snippets.ts",
+    "canvas": "bun run scripts/omaslate-canvas.ts",
     "install:service": "bash scripts/install-service.sh"
   },
   "dependencies": {
+    "@zombie-mermaid/svg-renderer": "^5.18.0",
+    "elkjs": "^0.12.2",
     "preact": "^10.26.4"
   },
   "devDependencies": {

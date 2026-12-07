@@ -464,6 +464,7 @@ describe("MediaAudioProvider V2", () => {
       ["next"],
       ["previous"],
       ["seek", { deltaSeconds: 10 }],
+      ["setPosition", { positionSeconds: 42 }],
       ["switchPlayer"],
       ["switchPlayer", { player: "spotify" }],
       ["setVolume", { volumePercent: 60 }],
@@ -909,6 +910,9 @@ describe("MediaAudioProvider V2", () => {
     await provider.execute("seek", { deltaSeconds: -10 });
     await provider.execute("seek", { deltaSeconds: 180 }); // clamped to +60
     await provider.execute("seek", { deltaSeconds: -120 }); // clamped to -60
+    await provider.execute("setPosition", { positionSeconds: 0 });
+    await provider.execute("setPosition", { positionSeconds: 42.346 });
+    await provider.execute("setPosition", { positionSeconds: 9999 }); // clamped to track length (210s)
 
     expect(calls).toEqual([
       ["playerctl", "-p", "spotify", "play-pause"],
@@ -918,9 +922,12 @@ describe("MediaAudioProvider V2", () => {
       ["playerctl", "-p", "spotify", "position", "10-"],
       ["playerctl", "-p", "spotify", "position", "60+"],
       ["playerctl", "-p", "spotify", "position", "60-"],
+      ["playerctl", "-p", "spotify", "position", "0"],
+      ["playerctl", "-p", "spotify", "position", "42.35"],
+      ["playerctl", "-p", "spotify", "position", "210"],
     ]);
 
-    // Invalid seek payloads rejected without spawning playerctl
+    // Invalid seek & setPosition payloads rejected without spawning playerctl
     calls.length = 0;
     expect((await provider.execute("seek", { deltaSeconds: 0 })).code).toBe(
       "invalid_action",
@@ -931,6 +938,15 @@ describe("MediaAudioProvider V2", () => {
     expect((await provider.execute("seek", { deltaSeconds: "10" })).code).toBe(
       "invalid_action",
     );
+    expect(
+      (await provider.execute("setPosition", { positionSeconds: -1 })).code,
+    ).toBe("invalid_action");
+    expect(
+      (await provider.execute("setPosition", { positionSeconds: Number.NaN })).code,
+    ).toBe("invalid_action");
+    expect(
+      (await provider.execute("setPosition", { positionSeconds: "45" })).code,
+    ).toBe("invalid_action");
     expect(calls).toHaveLength(0);
 
     // switchPlayer without payload cycles spotify -> brave.instance42 and immediately refreshes media
@@ -1647,11 +1663,10 @@ describe("boardGridStyle", () => {
     ],
   };
 
-  test("returns balanced 0.78fr / 1.24fr / 0.98fr rows for default 3-row layout", () => {
+  test("returns balanced auto / 1.22fr / 0.98fr rows for default 3-row layout", () => {
     expect(boardGridStyle(defaultThreeRowConfig)).toEqual({
       gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
-      gridTemplateRows:
-        "minmax(0, 0.78fr) minmax(0, 1.24fr) minmax(0, 0.98fr)",
+      gridTemplateRows: "auto minmax(0, 1.22fr) minmax(0, 0.98fr)",
       gap: "12px",
     });
 
@@ -1672,7 +1687,7 @@ describe("boardGridStyle", () => {
       ),
     };
     expect(boardGridStyle(implicitSpanConfig).gridTemplateRows).toBe(
-      "minmax(0, 0.78fr) minmax(0, 1.24fr) minmax(0, 0.98fr)",
+      "auto minmax(0, 1.22fr) minmax(0, 0.98fr)",
     );
   });
 

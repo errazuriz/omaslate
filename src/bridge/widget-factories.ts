@@ -4,12 +4,15 @@ import type {
   WidgetType,
 } from "../shared/types.ts";
 import type { ActionExecutor, RunCommand } from "./action-executor.ts";
+import { CanvasCompiler } from "./canvas/compiler.ts";
+import type { CanvasStore } from "./canvas/store.ts";
 import {
   validateSystemClockOptions,
   type DeckConfigModule,
 } from "./deck-config.ts";
 import type { PasteEngine } from "./paste-engine.ts";
 import type { SnippetsConfigModule } from "./snippets-config.ts";
+import { createCanvasProvider, type CanvasProvider } from "./widgets/canvas.ts";
 import { createMacropadProvider } from "./widgets/macropad.ts";
 import {
   createMediaAudioProvider,
@@ -28,6 +31,9 @@ export interface BridgeContext {
   actionExecutor: ActionExecutor;
   pasteEngine: PasteEngine;
   startMprisWatcher?: MprisWatcherStarter | null;
+  canvasProvider?: CanvasProvider;
+  canvasStore?: CanvasStore;
+  canvasCompiler?: CanvasCompiler;
 }
 
 /**
@@ -36,7 +42,7 @@ export interface BridgeContext {
 export function createBuiltInWidgetFactories(
   ctx: BridgeContext,
 ): WidgetProviderFactory[] {
-  return [
+  const factories: WidgetProviderFactory[] = [
     {
       type: "system-clock",
       validateOptions: validateSystemClockOptions,
@@ -91,6 +97,24 @@ export function createBuiltInWidgetFactories(
         }),
     },
   ];
+
+  if (ctx.canvasProvider || ctx.canvasStore) {
+    factories.push({
+      type: "canvas",
+      onDemand: true,
+      create: (instanceId) =>
+        ctx.canvasProvider ??
+        createCanvasProvider({
+          id: instanceId,
+          store: ctx.canvasStore!,
+          compiler: ctx.canvasCompiler ?? new CanvasCompiler(),
+          actionExecutor: ctx.actionExecutor,
+          pasteEngine: ctx.pasteEngine,
+        }),
+    });
+  }
+
+  return factories;
 }
 
 export function collectWidgetOptionValidators(

@@ -28,6 +28,10 @@
 [data-face="omarchy"] .media-volume-readout,
 [data-face="omarchy"] .media-mic-btn,
 [data-face="omarchy"] .snippets-toggle-btn,
+[data-face="omarchy"] .mode-switcher,
+[data-face="omarchy"] .mode-tab,
+[data-face="omarchy"] .canvas-hud-pill,
+[data-face="omarchy"] .canvas-hud-btn,
 [data-face="omarchy"] .snippets-drawer,
 [data-face="omarchy"] .snippets-cat-pill,
 [data-face="omarchy"] .snippet-card,
@@ -56,6 +60,33 @@
 
 [data-face="omarchy"] .top-bar-divider {
   background: var(--border);
+}
+
+/* First-Class [ BOARD | CANVAS ] Segmented Switcher */
+[data-face="omarchy"] .mode-switcher {
+  border-radius: 10px;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg) 62%, var(--surface));
+}
+
+[data-face="omarchy"] .mode-tab {
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+[data-face="omarchy"] .mode-tab-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--bg) 35%, transparent);
+}
+
+[data-face="omarchy"] .mode-tab-unread:not(.mode-tab-active) {
+  color: var(--fg);
 }
 
 [data-face="omarchy"] .status-led-connected {
@@ -162,10 +193,12 @@
 [data-face="omarchy"] .clock-time {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(1.85rem, 3.3vw, 2.7rem);
+  font-size: clamp(1.55rem, 2.75vw, 2.25rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--fg);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 [data-face="omarchy"] .clock-sep {
@@ -174,12 +207,12 @@
 }
 
 [data-face="omarchy"] .clock-date {
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg) 45%, var(--surface));
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -245,6 +278,14 @@
 }
 
 [data-face="omarchy"] .media-progress-fill-playing {
+  background: var(--accent);
+}
+
+[data-face="omarchy"] .media-progress-thumb {
+  border-color: var(--surface);
+}
+
+[data-face="omarchy"] .media-progress-thumb-playing {
   background: var(--accent);
 }
 
@@ -390,6 +431,24 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--bg);
+}
+
+[data-face="omarchy"] .canvas-view[data-canvas-theme="face"] .canvas-hud-pill,
+[data-face="omarchy"] .canvas-view[data-canvas-theme="face"] .canvas-more-popover {
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  border-color: var(--border);
+}
+
+[data-face="omarchy"] .canvas-view[data-canvas-theme="face"] .canvas-board-select {
+  background: color-mix(in srgb, var(--bg) 52%, var(--surface));
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+[data-face="omarchy"] .canvas-view[data-canvas-theme="face"] .canvas-clear-btn-armed {
+  background: color-mix(in srgb, var(--danger) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 65%, var(--border));
+  color: var(--danger);
 }
 
 [data-face="omarchy"] .sw-toggle-btn-recording {
@@ -641,6 +700,10 @@
   [data-face="omarchy"] .media-volume-readout,
   [data-face="omarchy"] .media-mic-btn,
   [data-face="omarchy"] .snippets-toggle-btn,
+  [data-face="omarchy"] .mode-switcher,
+  [data-face="omarchy"] .mode-tab,
+  [data-face="omarchy"] .canvas-hud-pill,
+  [data-face="omarchy"] .canvas-hud-btn,
   [data-face="omarchy"] .snippets-drawer,
   [data-face="omarchy"] .snippets-cat-pill,
   [data-face="omarchy"] .snippet-card,

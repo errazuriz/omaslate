@@ -5,6 +5,9 @@ import {
   createBunCommandRunner,
   createFastHyprlockProbe,
 } from "./action-executor.ts";
+import { CanvasCompiler } from "./canvas/compiler.ts";
+import { CanvasSocketServer } from "./canvas/socket-server.ts";
+import { CanvasStore } from "./canvas/store.ts";
 import { DeckConfigModule } from "./deck-config.ts";
 import { createHyprlandIpcExecutor } from "./hyprland-ipc.ts";
 import { HyprlandStateModule } from "./hyprland-state.ts";
@@ -12,6 +15,7 @@ import { OmarchyThemeModule } from "./omarchy-theme.ts";
 import { PasteEngine } from "./paste-engine.ts";
 import { BridgeServer } from "./server.ts";
 import { SnippetsConfigModule } from "./snippets-config.ts";
+import { createCanvasProvider } from "./widgets/canvas.ts";
 import { createBunMprisDbusWatcher } from "./widgets/media-audio.ts";
 import {
   collectWidgetOptionValidators,
@@ -63,6 +67,14 @@ const actionExecutor = new ActionExecutor({
 const pasteEngine = new PasteEngine({ runCommand, actionExecutor });
 const hyprlandState = new HyprlandStateModule();
 const lockMonitor = new SessionLockMonitor({ isLocked });
+const canvasStore = new CanvasStore();
+const canvasCompiler = new CanvasCompiler();
+const canvasProvider = createCanvasProvider({
+  store: canvasStore,
+  compiler: canvasCompiler,
+  actionExecutor,
+  pasteEngine,
+});
 
 const factories = createBuiltInWidgetFactories({
   deckConfig,
@@ -71,6 +83,7 @@ const factories = createBuiltInWidgetFactories({
   actionExecutor,
   pasteEngine,
   startMprisWatcher: createBunMprisDbusWatcher,
+  canvasProvider,
 });
 deckConfig.setWidgetOptionValidators(collectWidgetOptionValidators(factories));
 
@@ -84,6 +97,7 @@ const server = new BridgeServer({
   initialTheme: omarchyTheme.snapshot(),
   initialHyprland: hyprlandState.snapshot(),
   factories,
+  getCanvasSvg: (boardId, pageId) => canvasStore.getPageSvg(boardId, pageId),
   actionHandler: async (_target, action, payload) => {
     if (action === "numpad.key") {
       const widgets = deckConfig.getConfig().widgets;
@@ -125,12 +139,32 @@ omarchyTheme.start((theme) => server.updateTheme(theme));
 hyprlandState.start((state) => server.updateHyprland(state));
 lockMonitor.start((locked) => server.updateLocked(locked));
 
+const canvasSocketServer = new CanvasSocketServer({
+  store: canvasStore,
+  compiler: canvasCompiler,
+  provider: canvasProvider,
+  getClientCount: () => server.getClientCount(),
+});
+void canvasSocketServer
+  .start()
+  .then(() => {
+    console.log(
+      `[omaslate] Canvas socket listening on ${canvasSocketServer.socketPath}`,
+    );
+  })
+  .catch((err) => {
+    console.error(
+      `[omaslate] Canvas socket failed to start: ${err instanceof Error ? err.message : String(err)}`,
+    );
+  });
+
 console.log(
   `[omaslate] Bridge listening on ${info.url} (config: ${deckConfig.configPath}, theme: ${omarchyTheme.snapshot().name})`,
 );
 
 function shutdown(signal: string): void {
   console.log(`[omaslate] Received ${signal}, shutting down...`);
+  canvasSocketServer.stop();
   snippetsConfig.stop();
   omarchyTheme.stop();
   lockMonitor.stop();

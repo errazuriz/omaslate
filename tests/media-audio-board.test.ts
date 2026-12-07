@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { h, options as preactOptions, render } from "preact";
-import { MediaAudioWidget } from "../src/board/widgets/media-audio.tsx";
+import {
+  MediaAudioWidget,
+  computeScrubSecondsFromPointer,
+} from "../src/board/widgets/media-audio.tsx";
 import type { ActionResult, MediaAudioState } from "../src/shared/types.ts";
 
 class MiniNode {
@@ -742,6 +745,120 @@ describe("MediaAudioWidget Board State Machine Hardening", () => {
 
       renderWidget("firefox", "Playing", "/track/3");
       expect(statusBadge()).toBe("PLAYING");
+    } finally {
+      dom.teardown();
+    }
+  });
+
+  test("computeScrubSecondsFromPointer clamps strictly to [0, durationSec] and rejects invalid geometry", () => {
+    expect(computeScrubSecondsFromPointer(150, 100, 200, 200)).toBeCloseTo(50, 5);
+    expect(computeScrubSecondsFromPointer(50, 100, 200, 200)).toBe(0);
+    expect(computeScrubSecondsFromPointer(400, 100, 200, 200)).toBe(200);
+    expect(computeScrubSecondsFromPointer(150, 100, 0, 200)).toBeNull();
+    expect(computeScrubSecondsFromPointer(150, 100, 200, 0)).toBeNull();
+  });
+
+  test("scrubbing the elapsed progress bar previews live time and dispatches setPosition on release (and ignores when locked)", () => {
+    const dom = setupMiniDom();
+    try {
+      const actions: Array<{ action: string; payload?: unknown }> = [];
+      const sendAction = async (
+        action: string,
+        payload?: unknown,
+      ): Promise<ActionResult> => {
+        actions.push({ action, payload });
+        return { ok: true, code: "ok" };
+      };
+
+      const baseState: MediaAudioState = {
+        media: {
+          available: true,
+          status: "Playing",
+          title: "Track One",
+          artist: "Artist",
+          player: "spotify",
+          artUrl: null,
+          trackId: "/track/1",
+          positionUs: 30_000_000,
+          lengthUs: 200_000_000,
+          rate: 1,
+          sampledAtMs: Date.now(),
+        },
+        audio: { available: true, volumePercent: 50, muted: false },
+        mic: { available: true, muted: false },
+      };
+
+      render(
+        h(MediaAudioWidget as any, {
+          id: "media-audio",
+          state: baseState,
+          locked: false,
+          sendAction,
+        }),
+        dom.container as any,
+      );
+
+      const scrubber = dom.container.find((n) =>
+        n.className.includes("media-progress-scrubber"),
+      )!;
+      expect(scrubber).not.toBeNull();
+      (scrubber as any).getBoundingClientRect = () => ({
+        left: 100,
+        width: 200,
+        top: 0,
+        height: 16,
+      });
+
+      // Drag from 25% -> 75% and release -> dispatches setPosition(150) once on pointerup
+      scrubber.dispatch("pointerdown", {
+        pointerId: 1,
+        pointerType: "touch",
+        button: 0,
+        isPrimary: true,
+        clientX: 150,
+      });
+      expect(actions).toHaveLength(0);
+      expect(
+        dom.container.find((n) => n.className.includes("media-progress-time"))!.textContent,
+      ).toContain("0:50 / 3:20");
+
+      scrubber.dispatch("pointermove", { pointerId: 1, clientX: 250 });
+      expect(
+        dom.container.find((n) => n.className.includes("media-progress-time"))!.textContent,
+      ).toContain("2:30 / 3:20");
+
+      scrubber.dispatch("pointerup", { pointerId: 1, clientX: 250 });
+      expect(actions).toEqual([{ action: "setPosition", payload: { positionSeconds: 150 } }]);
+
+      // Locked host blocks scrubbing
+      actions.length = 0;
+      render(
+        h(MediaAudioWidget as any, {
+          id: "media-audio",
+          state: baseState,
+          locked: true,
+          sendAction,
+        }),
+        dom.container as any,
+      );
+      const lockedScrubber = dom.container.find((n) =>
+        n.className.includes("media-progress-scrubber"),
+      )!;
+      (lockedScrubber as any).getBoundingClientRect = () => ({
+        left: 100,
+        width: 200,
+        top: 0,
+        height: 16,
+      });
+      lockedScrubber.dispatch("pointerdown", {
+        pointerId: 2,
+        pointerType: "touch",
+        button: 0,
+        isPrimary: true,
+        clientX: 200,
+      });
+      lockedScrubber.dispatch("pointerup", { pointerId: 2, clientX: 200 });
+      expect(actions).toHaveLength(0);
     } finally {
       dom.teardown();
     }
